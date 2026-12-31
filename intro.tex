@@ -1,0 +1,98 @@
+\chapter*{Introduction to Synchronization}
+\addcontentsline{toc}{chapter}{Introduction to Synchronization}
+\addtocontents{lof}{\protect\figurelistgroup{Introduction}}
+\markboth{Introduction to Synchronization}{Introduction to Synchronization}
+
+\section*{Two clocks on a beam}
+\phantomsection
+\addcontentsline{toc}{section}{Two clocks on a beam}
+In February 1665, Christiaan Huygens wrote about two pendulum clocks hanging from a common support. He reported that their pendulums kept the same period while swinging in opposite directions. Even after disturbing their motion, he found that the clocks returned to this rhythm. Bennett and colleagues later investigated the observation with a modern clock experiment and a model in which motion of the support couples the clocks \cite{Huygens1665,Bennett2002}. What caught my attention was that sharing a rhythm did not mean being at the same point in the swing. The clocks agreed on how fast to go and kept a particular separation in phase.
+
+\paragraph{Starting with a passive oscillator.}
+For a pendulum swinging at small angles $|x|\ll1$, replacing $\sin x$ by $x$ makes an error of order $x^3$ in the restoring term. As a model of a passive pendulum, including linear damping at rate $\gamma$ gives
+\begin{equation}
+\ddot x+2\gamma\dot x+\omega_0^2x=0,
+\qquad
+E=\tfrac12\bigl(\dot x^2+\omega_0^2x^2\bigr),
+\qquad
+\dot E=-2\gamma\dot x^2.
+\label{eq:intro-passive}
+\end{equation}
+Here $E$ is the mechanical energy in the small-angle model, divided by the moment of inertia. With $\gamma=0$, every nonzero energy gives a closed orbit, and a kick that changes the energy sends the pendulum to a different orbit. With $\gamma>0$, the motion decays to rest. Coupling two such models with a passive spring of strength $c>0$ adds $c(x_1-x_2)^2/2$ to the energy, whose derivative is still $-2\sum_i\gamma_i\dot x_i^2$. With positive damping and positive restoring constants, the only trajectory with zero dissipation at all times is the rest state. Without damping a single normal mode can give a common frequency, but a general initial state keeps its superposition of modes. Neither case produces attraction to a sustained joint rhythm \cite{Strogatz2015Nonlinear,Bennett2002}.
+
+An imposed periodic force $F\cos(\nu t)$ on the right of \eqref{eq:intro-passive} does sustain motion. Writing the steady response as $\operatorname{Re}(A\ee^{\ii\nu t})$ gives $A=F/(\omega_0^2-\nu^2+2\ii\gamma\nu)$. For positive damping the transient decays and the response follows the drive frequency for every $\nu>0$. The amplitude and phase lag vary with $\nu$. This explains linear resonance, but leaves out the finite range of detuning over which a self-sustained oscillator can lock and the phase slips it can exhibit outside that range \cite{Adler1946,Nakao2016}.
+
+\section*{What makes an oscillator self-sustained?}
+\phantomsection
+\addcontentsline{toc}{section}{What makes an oscillator self-sustained?}
+Rayleigh's work on maintained vibrations and van der Pol's work on electrical relaxation oscillations supplied a missing ingredient: energy input can depend on the state of the oscillator \cite{Rayleigh1883,VanDerPol1926}. In the nondimensional van der Pol equation, $\ddot x-\mu(1-x^2)\dot x+x=0$ with $\mu>0$, differentiation gives $\dot E=\mu(1-x^2)\dot x^2$ for $E=(x^2+\dot x^2)/2$. Small excursions receive energy, and excursions with $|x|>1$ lose energy on that part of the orbit. The autonomous equation has a stable limit cycle, an isolated periodic orbit to which nearby trajectories return \cite{VanDerPol1926,Strogatz2015Nonlinear}. Van der Pol and van der Mark also reported subharmonic entrainment in a driven circuit. Adler later described injection locking with a phase-difference equation for a weakly driven oscillator \cite{VanDerPolMark1927,Adler1946}. These are precedents for locking and slipping in driven systems. The population studied below has mutual coupling and no periodic external drive.
+
+\paragraph{Keeping the phase.}
+A simple way to see what the limit cycle buys us is to use a Stuart--Landau oscillator, the cubic normal form of a supercritical Hopf bifurcation with the amplitude-dependent frequency term set to zero \cite{Stuart1960,Kuramoto2003Chemical,Nakao2016}. As a model with $\alpha,\beta>0$ and $\omega\ne0$, write
+\begin{equation}
+\dot Q=(\alpha+\ii\omega)Q-\beta|Q|^2Q.
+\end{equation}
+Writing $Q=\rho\ee^{\ii\theta}$ and taking the real and imaginary parts gives
+\begin{equation}
+\dot\rho=(\alpha-\beta\rho^2)\rho,
+\qquad
+\dot\theta=\omega,
+\qquad
+\rho_* = \sqrt{\alpha/\beta}.
+\label{eq:intro-radius}
+\end{equation}
+The radial drift is positive below $\rho_*$ and negative above it for $\rho>0$. Linearizing the radial equation gives $\delta\dot\rho=-2\alpha\,\delta\rho$, so a small amplitude perturbation decays with time scale $(2\alpha)^{-1}$. A shift along the orbit persists. Figure~\ref{fig:introCycles} makes the distinction visible. After the transient, the phase says where the oscillator is on its cycle. The Kuramoto variable $\theta_i$ represents this phase on $S^1$. Amplitude recovery belongs to the underlying oscillator.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{intro_cycles.pdf}
+\caption[Passive oscillations and an attracting limit cycle]{Three isolated model oscillators, each started at the two marked points. (a)~With $\gamma=0$ and $\omega_0=1$, the harmonic oscillator retains the energy of its initial state. (b)~With $\gamma=0.22$ and $\omega_0=1$, the passive oscillator approaches rest. (c)~With $\alpha=\beta=0.45$ and $\omega=1$, both initial states approach the same unit-radius Stuart--Landau orbit (dashed). The plotted variables and parameters are nondimensional.}
+\label{fig:introCycles}
+\end{figure}
+
+\section*{From Winfree to Kuramoto}
+\phantomsection
+\addcontentsline{toc}{section}{From Winfree to Kuramoto}
+In 1967, Winfree studied a population of weakly interacting biological oscillators with different natural frequencies. In a normalized form of his phase model, oscillator $j$ contributes a signal $P(\theta_j)$, and oscillator $i$ responds according to its sensitivity $Z(\theta_i)$ \cite{Winfree1967,Nakao2016}:
+\begin{equation}
+\dot\theta_i=\omega_i+\varepsilon Z(\theta_i)\frac1N\sum_{j=1}^N P(\theta_j).
+\end{equation}
+Winfree's oscillators already represented limit cycles by their phases, and his model exhibited collective entrainment. For weak coupling and small frequency differences, the relative phases change slowly over a cycle. Averaging in that regime replaces the product $Z(\theta_i)P(\theta_j)$ by a function of their phase difference, given at leading order by the cycle average of $Z(s)P(s+\theta_j-\theta_i)$. In general this function can contain several harmonics and a phase lag. Kuramoto's 1975 model takes the interaction to be an attractive sine with equal all-to-all weights. This choice makes the onset of collective synchrony accessible to a stationary self-consistency calculation \cite{Kuramoto1975,Kuramoto2003Chemical,Acebron2005Kuramoto,Nakao2016}.
+
+The sine also follows at leading order from a particular amplitude model. Assuming identical radial parameters and real, diffusive coupling, adding $(K/N)\sum_j(Q_j-Q_i)$ to the $Q_i$ equation and multiplying by $\ee^{-\ii\theta_i}$ separates the interaction into radial and angular terms. The angular equation is
+\begin{equation}
+\rho_i\dot\theta_i=\omega_i\rho_i+\frac{K}{N}\sum_j\rho_j\sin(\theta_j-\theta_i).
+\end{equation}
+Near $\rho_*$ the radial coupling is $O(|K|\rho_*)$ and competes with the restoring term $-2\alpha(\rho_i-\rho_*)$. Taking $|K|/(2\alpha)\ll1$ and starting near the cycles gives relative amplitude deviations of order $|K|/(2\alpha)$ after the radial transient. Replacing the ratios $\rho_j/\rho_i$ by one at leading order yields
+\begin{equation}
+\dot\theta_i=\omega_i+\frac{K}{N}\sum_{j=1}^N\sin(\theta_j-\theta_i).
+\label{eq:intro-kuramoto}
+\end{equation}
+For this amplitude model the omitted phase-velocity term is $O(K^2/(2\alpha))$ in that regime, which does not by itself bound errors in a long record or locate the physical locking threshold to that accuracy. Throughout the report, \eqref{eq:intro-kuramoto} and its noisy extension are studied as models in their own right. The phase-only description tracks phase differences, mean frequencies and phase coherence. To apply it to a specific apparatus would require measuring the recovery rate, detuning and interaction function. Amplitude dynamics under strong coupling, the effects of delays or higher harmonics, and noise that perturbs the amplitude are outside this reduction. Huygens's anti-phase clocks illustrate locking, while the attractive sine used here selects the in-phase state for an identical pair \cite{Bennett2002,Kuramoto2003Chemical,Nakao2016}.
+
+\paragraph{Two rhythms finding a common pace.}
+For $N=2$, subtracting the equations gives $\dot\phi=\Delta\omega-K\sin\phi$, where $\phi=\theta_1-\theta_2$ and $\Delta\omega=\omega_1-\omega_2$. This has the same form as Adler's phase equation for external injection, here arising from mutual coupling \cite{Adler1946,Nakao2016}. For $K>|\Delta\omega|$, the stable fixed point is $\phi_* = \arcsin(\Delta\omega/K)$, since $-K\cos\phi_*<0$. Once there, both phases advance at the same rate, with a nonzero lag if their natural frequencies differ. For $0\le K<|\Delta\omega|$ the mismatch cannot be balanced by any value of $K\sin\phi$, and the phase difference repeatedly gains or loses $2\pi$. The stable and unstable fixed points meet at $K=|\Delta\omega|$ for a nonzero detuning. Figure~\ref{fig:introPair} shows how the two regimes emerge from the same phase equation.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{intro_pair.pdf}
+\caption[Phase slipping and locking in a pair]{A Kuramoto pair with $\Delta\omega=1$. (a)~The mismatch line intersects $K\sin\phi$ for $K=1.5$, with a stable root (filled) and an unstable root (open). (b)~Starting from $\phi(0)=0$, the phase difference slips repeatedly for $K=0.6$ and approaches $\phi_*$ for $K=1.5$.}
+\label{fig:introPair}
+\end{figure}
+
+\paragraph{When a population develops a rhythm.}
+A useful picture is to draw each oscillator as a unit vector pointing at angle $\theta_j$ and average the vectors. Defining $r$ and $\psi$ as the length and direction of that average, respectively, gives
+\begin{equation}
+ r\ee^{\ii\psi}=\frac1N\sum_j\ee^{\ii\theta_j},
+ \qquad
+ \dot\theta_i=\omega_i+Kr\sin(\psi-\theta_i).
+\label{eq:intro-order}
+\end{equation}
+Dispersed phases tend to cancel in the average. As phases begin to cluster, their mean field grows and can recruit more oscillators. For a stationary partially locked state in a frame rotating with the mean field, an oscillator can lock when its detuning from that frame is at most $Kr$. Other oscillators continue to drift. Thus $r$ measures phase coherence, and $r>0$ can coexist with unequal mean frequencies. For a noise-free continuum with an even, smooth, unimodal frequency density $g$ centered at zero, Kuramoto's stationary calculation gives the onset at $K_c=2/[\pi g(0)]$ \cite{Kuramoto1975,Kuramoto2003Chemical,Acebron2005Kuramoto}. This is a threshold for the onset of collective coherence, distinct from the threshold for every oscillator in a finite population to lock. Strogatz and Mirollo analyzed the linear stability of the incoherent density, Crawford studied the nonlinear dynamics near its instability, and Sakaguchi treated mean-field oscillators with phase diffusion \cite{StrogatzMirollo1991,Crawford1994,Sakaguchi1988Cooperative}. For a Lorentzian frequency density in the noise-free continuum, Ott and Antonsen later obtained an exact evolution equation for the order parameter on a particular family of phase densities \cite{OttAntonsen2008}.
+
+\section*{Motivation and scope}
+\phantomsection
+\addcontentsline{toc}{section}{Motivation and scope}
+I began with a question I could see in a phase portrait. How much coupling does it take to keep one oscillator from lapping the other? When I add a third, one phase difference is no longer enough, and a pair can share a mean frequency while the third keeps drifting. In a large population I follow the coherence $r$ of the whole group. I wanted to see how these pictures fit together and what happens to the collective rhythm when the phases are continually perturbed.
+
+In Part~I, I use phase differences to locate locked states, classify their stability and test the predicted locking thresholds numerically. The pair provides a baseline for interpreting the three-oscillator results. In Part~II, I study the onset of collective coherence with and without independent phase noise. I compare stationary predictions with finite-population simulations and use reference solutions to measure the errors of the stochastic integration schemes.

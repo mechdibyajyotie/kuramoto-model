@@ -1,0 +1,141 @@
+\RequirePackage{fix-cm}
+\documentclass{notes}
+\usepackage{color-env}
+\usepackage[english]{babel}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{amssymb,amsmath,amsfonts,amsthm,mathtools,bm}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{flafter,placeins}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cancel}
+\usepackage{microtype}
+\usepackage{enumerate}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[titles]{tocloft}
+\definecolor{ReportBlue}{HTML}{195789}
+\definecolor{ReportRed}{HTML}{A94332}
+\definecolor{ReportBlack}{HTML}{232C37}
+\definecolor{ReportGray}{HTML}{627184}
+\hypersetup{colorlinks=true,allcolors=ReportBlue,linktoc=all,
+  pdftitle={Dynamical Analysis of the Kuramoto Model},pdfauthor={Dibyajyoti Mech}}
+\addto\captionsenglish{\renewcommand{\bibname}{References}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.38\baselineskip}
+\captionsetup{format=hang, font=small, labelfont={rm,bf,color=ReportRed},
+  labelsep=period, singlelinecheck=false, skip=6pt}
+\graphicspath{{figures/}{assets/}}
+\raggedbottom
+\setlength{\textfloatsep}{15pt plus 3pt minus 3pt}
+\setlength{\intextsep}{13pt plus 3pt minus 3pt}
+\setlength{\floatsep}{12pt plus 3pt minus 2pt}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.82}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.72}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+% ---- numbering: Part I, Part II ; equations (1.3), (2.7) ; figures 1.4, 2.3 ----
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\theequation}{\arabic{chapter}.\arabic{equation}}
+\renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
+\renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
+\newcommand{\reportchaptertitle}[1]{%
+  \titleformat{\chapter}[display]{\rmfamily\bfseries\Huge\color{ReportBlack}}%
+    {\normalfont\rmfamily\bfseries\small\color{ReportRed}\MakeUppercase{#1 \thechapter}}%
+    {7pt}{}[\vspace{5pt}{\color{ReportBlue}\titlerule[0.7pt]}]}
+\reportchaptertitle{Part}
+\titleformat{name=\chapter,numberless}[display]{\rmfamily\bfseries\Huge\color{ReportBlack}}
+  {}{0pt}{}[\vspace{5pt}{\color{ReportBlue}\titlerule[0.7pt]}]
+\titleformat{\section}{\rmfamily\bfseries\Large\color{ReportBlack}}
+  {\textcolor{ReportRed}{\thesection}}{0.75em}{}
+\titleformat{\subsection}{\rmfamily\bfseries\large\color{ReportBlack}}
+  {\textcolor{ReportRed}{\thesubsection}}{0.75em}{}
+\titleformat{\subsubsection}{\rmfamily\bfseries\normalsize\color{ReportBlack}}
+  {\textcolor{ReportRed}{\thesubsubsection}}{0.75em}{}
+\titlespacing*{\chapter}{0pt}{10pt}{24pt}
+\titlespacing*{\section}{0pt}{2ex plus 0.4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus 0.4ex}{0.7ex}
+\fancypagestyle{customstyle}{%
+  \fancyhf{}%
+  \fancyhead[L]{\rmfamily\footnotesize\color{ReportBlue}Summer Research Programme 2023}%
+  \fancyhead[R]{\rmfamily\footnotesize\color{ReportGray}\nouppercase{\rightmark}}%
+  \fancyfoot[R]{\rmfamily\small\color{ReportBlue}\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[R]{\rmfamily\small\color{ReportBlue}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\pagestyle{customstyle}
+\setlength{\headheight}{14pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+
+\setlength{\cftbeforechapskip}{6pt}
+\setlength{\cftbeforesecskip}{0.7pt}
+\setlength{\cftbeforesubsecskip}{0.4pt}
+\setlength{\cftchapnumwidth}{2.4em}
+\setlength{\cftsecindent}{2.4em}
+\setlength{\cftsecnumwidth}{3.1em}
+\setlength{\cftsubsecindent}{5.5em}
+\setlength{\cftsubsecnumwidth}{3.65em}
+\renewcommand{\cftchapfont}{\rmfamily\bfseries}
+\renewcommand{\cftchappagefont}{\rmfamily\bfseries}
+\renewcommand{\cftsecfont}{\rmfamily}
+\renewcommand{\cftsecpagefont}{\rmfamily}
+\renewcommand{\cftchapleader}{\hfill}
+\renewcommand{\cftdotsep}{4.5}
+\setlength{\cftfignumwidth}{3em}
+\setlength{\cfttabnumwidth}{3em}
+\setlength{\cftfigindent}{0pt}
+\setlength{\cfttabindent}{0pt}
+\setlength{\cftbeforefigskip}{0.7pt}
+\setlength{\cftbeforetabskip}{0.7pt}
+\newcommand{\figurelistgroup}[1]{%
+  \par\addvspace{5pt}\noindent{\rmfamily\bfseries\color{ReportRed}#1}\par\nopagebreak}
+\makeatletter
+\newcommand{\reportillustrationlists}{%
+  \chapter*{List of Figures}%
+  \addcontentsline{toc}{chapter}{List of Figures}%
+  \markboth{List of Figures}{List of Figures}%
+  \begingroup\small\setlength{\parskip}{0pt}%
+  \@starttoc{lof}%
+  \section*{List of Tables}%
+  \phantomsection\addcontentsline{toc}{chapter}{List of Tables}%
+  \@starttoc{lot}%
+  \endgroup}
+\makeatother
+
+% ---- macros ----
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Dw}{\Delta\omega}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\input{front}
+\hypersetup{pageanchor=true}
+\frontmatter
+{\small\tableofcontents}
+\reportillustrationlists
+\mainmatter
+\input{intro}
+\input{part1}
+\input{part2}
+\input{refs}
+\input{appendix}
+\end{document}

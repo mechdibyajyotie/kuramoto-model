@@ -1,0 +1,650 @@
+\chapter{Dynamical Analysis}
+\addtocontents{lof}{\protect\figurelistgroup{Part I\enspace Dynamical Analysis}}
+\section{Two-oscillator system}
+\label{sec:two}
+I begin by allowing the two oscillators to adjust to each other by different amounts. Their equations are
+\begin{equation}\label{eq:two}
+\left\{\begin{array}{l}
+\dot{\theta}_1=\omega_1+K_1 \sin \left(\theta_2-\theta_1\right), \\
+\dot{\theta}_2=\omega_2+K_2 \sin \left(\theta_1-\theta_2\right),
+\end{array}\right.
+\end{equation}
+where $\theta_1$ and $\theta_2$ are phases, $\omega_1$ and $\omega_2$ are natural angular frequencies, and $K_1,K_2\geq0$ are the coupling strengths. I picture two joggers on a circular track \cite{Pikovsky2003Synchronization}. When the first jogger is ahead by less than half a lap, the sine coupling slows that jogger and speeds up the second one. The two coupling strengths set how much each jogger adjusts.
+
+\textbf{Case 1: When $K_1=K_2=0$}\\
+The system is decoupled, $\dot\theta_i=\omega_i$, and integration gives
+\begin{equation}
+\theta_i(t)=\omega_i t+\theta_i(0),\qquad i=1,2 .
+\end{equation}
+On the torus $\mathbb{T}^2$ the orbit has slope $\dd\theta_2/\dd\theta_1=\omega_2/\omega_1$, so
+\begin{equation}
+\frac{\omega_1}{\omega_2}\in\mathbb{Q}\;\Rightarrow\;\text{periodic (closed) orbit},\qquad
+\frac{\omega_1}{\omega_2}\notin\mathbb{Q}\;\Rightarrow\;\text{quasi-periodic orbit, dense on }\mathbb{T}^2 .
+\end{equation}
+
+\textbf{Case 2: When $K_1,K_2\neq0$}\\
+Subtracting the two equations of \eqref{eq:two} and writing $\phi=\theta_1-\theta_2$, $\Delta\omega=\omega_1-\omega_2$ and $K=K_1+K_2$ gives a closed one-dimensional equation on the circle,
+\begin{equation}\label{eq:phidot}
+\dot{\phi}=\Delta\omega-K\sin\phi .
+\end{equation}
+For the symmetric choice $K_1=K_2=K/2$ used in the phase-space pictures, $K$ is simply the total coupling. The only combination of couplings that matters is therefore $K_1+K_2$, and the only combination of frequencies is $\Delta\omega$. Figure~\ref{fig:stream} shows the flow in the $(\theta_1,\theta_2)$ torus for $\omega_1=-1$, $\omega_2=1$ and two values of $K$.
+
+
+The reduction goes as follows.
+Writing $\phi=\theta_1-\theta_2$ puts the two coupling terms in the same variable, with $\sin(\theta_2-\theta_1)=-\sin\phi$ and $\sin(\theta_1-\theta_2)=\sin\phi$. The equations become
+\begin{align*}
+\dot\theta_1&=\omega_1-K_1\sin\phi, & \dot\theta_2&=\omega_2+K_2\sin\phi .
+\end{align*}
+\emph{Difference:}\quad $\dot\phi=\dot\theta_1-\dot\theta_2=(\omega_1-\omega_2)-(K_1+K_2)\sin\phi=\Delta\omega-K\sin\phi$, which is \eqref{eq:phidot}.
+
+\emph{Weighted sum:}\quad multiplying the first line by $K_2$ and the second by $K_1$ and adding, the coupling terms cancel,
+\begin{equation*}
+K_2\dot\theta_1+K_1\dot\theta_2=K_2\omega_1+K_1\omega_2=\text{const.}
+\end{equation*}
+I use the weighted sum in Section~\ref{sec:freq2} to obtain the locked frequency. On the unwrapped phases, $\phi$ and $K_2\theta_1+K_1\theta_2$ give two independent coordinates when $K>0$. The weighted sum moves at a constant rate, leaving only $\phi$ to solve for.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{p1_two_streamplot.pdf}
+    \caption[Direction field of the two-oscillator flow]{Direction field of \eqref{eq:two} on the torus for $\omega_1=-1$, $\omega_2=1$, $K_1=K_2=K/2$ (arrows have unit length and share a colour scale for speed). (a)~$K=1<|\Delta\omega|=2$: no invariant line exists and every orbit drifts. (b)~$K=2.5>2$: the red line $\theta_2-\theta_1=\arcsin(2/2.5)=0.927$ attracts and the dashed line $\theta_2-\theta_1=\pi-0.927$ repels.}
+    \label{fig:stream}
+\end{figure}
+
+The picture raises three questions: why do the arrows converge on one line and diverge from another, why does this happen for $K=2.5$ but not for $K=1$, and what are the intercepts of those lines? All three are answered by \eqref{eq:phidot}: a line $\theta_2-\theta_1=\mathrm{const}$ is invariant only if $\dot\phi=0$ on it, i.e.\ at a fixed point of \eqref{eq:phidot}. The intercept of the attracting line is the stable fixed point $\phi_s^*\in[0,\pi/2]$ and that of the repelling line is the unstable one, $\pi-\phi_s^*\in[\pi/2,\pi]$ (for $\Delta\omega>0$); the pattern repeats with period $2\pi$. For $K<|\Delta\omega|$ there is no fixed point and therefore no invariant line.
+
+\subsection{Fixed points and saddle-node bifurcation}
+Setting $\dot\phi=0$,
+\begin{equation}\label{eq:fp2}
+\sin\phi^*=\frac{\Delta\omega}{K},\qquad -1\le\sin\phi^*\le1\;\Longleftrightarrow\;K\ge|\Delta\omega| .
+\end{equation}
+\begin{enumerate}
+    \item For $K<|\Delta\omega|$ the right-hand side of \eqref{eq:fp2} exceeds $1$ in modulus: no fixed point, $\phi$ increases (or decreases) monotonically and the oscillators drift.
+    \item For $K=|\Delta\omega|$ there is a single, half-stable fixed point $\phi^*=\pm\pi/2$.
+    \item For $K>|\Delta\omega|$ there are two fixed points, $\displaystyle\phi_s^*=\arcsin\!\Big(\frac{\Delta\omega}{K}\Big)$ and $\displaystyle\phi_u^*=\pi-\arcsin\!\Big(\frac{\Delta\omega}{K}\Big)$.
+\end{enumerate}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{p1_two_portraits.pdf}
+    \caption[Phase portraits of $\dot\phi=\omega-K\sin\phi$]{One-dimensional phase portraits of $\dot\phi=\omega-K\sin\phi$ with $\omega=1$ ($\omega\equiv\Delta\omega$). Red dot: stable fixed point; open dot: unstable; blue diamond: half-stable.}
+    \label{fig:portraits}
+\end{figure}
+The three portraits of Figure~\ref{fig:portraits} are the three normal-form pictures of a \textbf{saddle-node bifurcation} \cite{Strogatz2015Nonlinear}: two fixed points are created (or annihilated) at $K_c=|\Delta\omega|$. Because $\phi$ lives on a circle, the bifurcation is of the \emph{saddle-node on an invariant circle} (SNIC) type: just below $K_c$ the ``ghost'' of the vanished fixed point makes the orbit spend a very long time near $\phi=\pm\pi/2$. The period of a full phase slip is
+\begin{equation}\label{eq:period}
+T_{\rm slip}=\oint\frac{\dd\phi}{\Delta\omega-K\sin\phi}=\frac{2\pi}{\sqrt{\Delta\omega^2-K^2}}\qquad(K<|\Delta\omega|),
+\end{equation}
+which diverges as $(K_c-K)^{-1/2}$. Figure~\ref{fig:snb}b compares \eqref{eq:period} with a direct Runge--Kutta measurement of the time needed for $\phi$ to advance by $2\pi$: the largest relative deviation over $40$ values of $K\in[0.05,0.995]$ is $3.8\times10^{-8}$.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{p1_two_snb.pdf}
+    \caption[Saddle-node bifurcation and SNIC period]{(a)~Bifurcation diagram of $\phi^*$ against $K$ for $\Delta\omega=1$. (b)~Period of the phase slip below $K_c$: line, Eq.~\eqref{eq:period}; dots, RK4 ($\Delta t=2\times10^{-3}$).}
+    \label{fig:snb}
+\end{figure}
+
+
+The slip period \eqref{eq:period} follows from a single integral.
+For $K<\Delta\omega$, the phase increases around the whole circle, so $T_{\rm slip}=\int_0^{2\pi}\dd\phi/\dot\phi$. The case $\Delta\omega<0$ follows by reversing the sign of $\phi$. Substituting $t=\tan(\phi/2)$ gives
+\begin{equation*}
+\sin\phi=\frac{2t}{1+t^2},\qquad \dd\phi=\frac{2\,\dd t}{1+t^2},\qquad \phi\in(-\pi,\pi)\ \longleftrightarrow\ t\in(-\infty,\infty).
+\end{equation*}
+Then
+\begin{align*}
+T_{\rm slip}&=\int_{-\infty}^{\infty}\frac{2\,\dd t}{\Delta\omega(1+t^2)-2Kt}
+=\frac{2}{\Delta\omega}\int_{-\infty}^{\infty}\frac{\dd t}{t^2-\frac{2K}{\Delta\omega}t+1}.
+\end{align*}
+Completing the square, $t^2-\frac{2K}{\Delta\omega}t+1=\big(t-\frac K{\Delta\omega}\big)^2+\frac{\Delta\omega^2-K^2}{\Delta\omega^2}$, and with $\int_{-\infty}^\infty\dd s/(s^2+c^2)=\pi/c$, $c=\sqrt{\Delta\omega^2-K^2}/\Delta\omega$:
+\begin{equation*}
+T_{\rm slip}=\frac2{\Delta\omega}\cdot\frac{\pi\,\Delta\omega}{\sqrt{\Delta\omega^2-K^2}}=\frac{2\pi}{\sqrt{\Delta\omega^2-K^2}} .
+\end{equation*}
+\emph{Example:} $\Delta\omega=1$, $K=0.6$ gives $T_{\rm slip}=2\pi/0.8=7.85398$; direct quadrature of $\oint\dd\phi/(1-0.6\sin\phi)$ gives $7.85398$ (agreement to $10^{-15}$). Near threshold, $\Delta\omega^2-K^2=(\Delta\omega-K)(\Delta\omega+K)\simeq2\Delta\omega\,(K_c-K)$, hence $T_{\rm slip}\simeq\pi\sqrt{2/\big(\Delta\omega(K_c-K)\big)}\propto(K_c-K)^{-1/2}$.
+
+
+\subsection{Linear stability analysis}
+Writing \eqref{eq:phidot} as $\dot\phi=f(\phi)$ defines the phase-difference drift $f(\phi)=\Delta\omega-K\sin\phi$. Perturbing a fixed point by $\eta$, so that $\phi=\phi^*+\eta$, and using $f(\phi^*)=0$ gives
+\begin{equation}
+\dot\eta=f(\phi^*+\eta)=f(\phi^*)+f'(\phi^*)\,\eta+\mathcal{O}(\eta^2)\approx f'(\phi^*)\,\eta,\qquad
+f'(\phi^*)=-K\cos\phi^*.
+\end{equation}
+Integrating $\dd\eta/\eta=f'(\phi^*)\,\dd t$ gives
+\begin{equation}\label{eq:eta}
+\eta(t)=\eta_0\,\ee^{\,f'(\phi^*)\,t}=\eta_0\,\ee^{-K\cos(\phi^*)\,t}.
+\end{equation}
+The sign of the exponent gives the stability condition
+\begin{equation}
+f'(\phi^*)=\begin{cases}<0&\cos\phi^*>0\quad\text{(stable)}\\ =0&\cos\phi^*=0\quad\text{(marginal)}\\ >0&\cos\phi^*<0\quad\text{(unstable)}\end{cases}
+\end{equation}
+so $\phi_s^*=\arcsin(\Delta\omega/K)$ is stable and $\phi_u^*=\pi-\phi_s^*$ is unstable, in agreement with Figure~\ref{fig:portraits}c \cite{Banks2003Chaos}. The relaxation time of the stable state is
+\begin{equation}\label{eq:tau}
+\tau=\frac{1}{K\cos\phi_s^*}=\frac{1}{\sqrt{K^2-\Delta\omega^2}},
+\end{equation}
+which diverges at $K\to K_c^+$ (critical slowing down). At $K=K_c$ the linearisation is degenerate and the nonlinear term decides: with $\epsilon=\phi-\pi/2$, $\dot\epsilon\simeq\tfrac{K}{2}\epsilon^2$, hence $|\epsilon|\simeq 2/(Kt)$, an \emph{algebraic} approach. For the run described in Section~\ref{sec:lock2} ($K=1.8$) a log--log fit over $500<t<4000$ gives the exponent $-1.0004$, and at $t=4000$ the measured $\pi/2-\phi=2.78\times10^{-4}$ equals the predicted $2/(Kt)=2.78\times10^{-4}$.
+
+
+Both statements follow from short calculations.
+\emph{Relaxation time.} At the stable point $\sin\phi_s^*=\Delta\omega/K$ and $\cos\phi_s^*>0$, so
+$\cos\phi_s^*=\sqrt{1-\sin^2\phi_s^*}=\sqrt{1-\Delta\omega^2/K^2}$ and
+\begin{equation*}
+|f'(\phi_s^*)|=K\cos\phi_s^*=\sqrt{K^2-\Delta\omega^2},\qquad \tau=\frac1{\sqrt{K^2-\Delta\omega^2}} .
+\end{equation*}
+\emph{Critical case $K=\Delta\omega>0$.} Writing $\phi=\pi/2+\epsilon$ and expanding $\sin\phi=\cos\epsilon=1-\epsilon^2/2+\mathcal O(\epsilon^4)$ gives the leading term
+\begin{equation*}
+\dot\epsilon=\Delta\omega-K\Big(1-\frac{\epsilon^2}2\Big)=\frac K2\epsilon^2 .
+\end{equation*}
+Separating variables, $-\dd(1/\epsilon)=\tfrac K2\dd t$, so $\epsilon(t)^{-1}=\epsilon_0^{-1}-\tfrac K2t$. For the approach from below ($\epsilon_0<0$) this gives $|\epsilon(t)|=\big(|\epsilon_0|^{-1}+\tfrac K2t\big)^{-1}\to2/(Kt)$: an algebraic, not exponential, decay.
+
+\emph{Numbers for $K=1.8$:} $2/(Kt)$ at $t=4000$ is $2/(1.8\cdot4000)=2.78\times10^{-4}$.
+
+\FloatBarrier
+\subsection{Phase locking}
+\label{sec:lock2}
+For general $K_1,K_2$ the dynamics is governed by \eqref{eq:phidot} with $K=K_1+K_2$:
+\begin{equation}
+\dot{\phi}=\omega_1-\omega_2-\left(K_1+K_2\right)\sin\phi .
+\end{equation}
+A \textbf{phase-locked} solution is a fixed point of this equation, with a constant phase difference. The condition for an attracting fixed point is
+\begin{equation}\label{eq:lockcond}
+\left|\omega_1-\omega_2\right|<K_1+K_2,\qquad \sin\phi^*=\frac{\omega_1-\omega_2}{K_1+K_2}.
+\end{equation}
+\textit{Note: for two oscillators, phase locking and frequency locking happen at the same time, because $\dot\phi=0$ means $\dot\theta_1=\dot\theta_2$.}
+
+\paragraph{Analysis} Figure~\ref{fig:K2} shows the effect of increasing $K_2$ with $K_1=1$, $\omega_1=2.0$, $\omega_2=0.2$ (so $\Delta\omega=1.8$), $\theta_1(0)=0$, $\theta_2(0)=\pi$. Condition \eqref{eq:lockcond} becomes $K_2>0.8$. The six cases are collected in Table~\ref{tab:K2}.
+\begin{table}[!htbp]
+\centering
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Case & $K_2$ & $K_1+K_2$ & Comparison & Outcome & $\phi^*=\arcsin(1.8/(K_1+K_2))$\\
+\midrule
+1 & 0.1 & 1.1 & $1.8>1.1$ & drifting & --- \\
+2 & 0.6 & 1.6 & $1.8>1.6$ & drifting & --- \\
+3 & 0.8 & 1.8 & $1.8=1.8$ & critical (SNIC) & $\pi/2$, reached only as $t\to\infty$ \\
+4 & 1.5 & 2.5 & $1.8<2.5$ & locked & $0.804$ rad $(46.1^\circ)$ \\
+5 & 5.0 & 6.0 & $1.8<6.0$ & locked & $0.305$ rad $(17.5^\circ)$ \\
+6 & 7.0 & 8.0 & $1.8<8.0$ & locked & $0.227$ rad $(13.0^\circ)$ \\
+\bottomrule
+\end{tabular}
+\caption[Phase locking for six values of $K_2$]{Phase locking for $\omega_1=2.0$, $\omega_2=0.2$, $K_1=1$. The comparison is between the detuning $\Delta\omega$ and the total coupling $K_1+K_2$.}
+\label{tab:K2}
+\end{table}
+
+The numbers behind the locked cases of Table~\ref{tab:K2} are obtained as follows.
+For each locked case $K=K_1+K_2$, $\Delta\omega=\omega_1-\omega_2=2.0-0.2=1.8$:
+\begin{center}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Case & $K$ & $\sin\phi^*=1.8/K$ & $\phi^*$ (rad) & $K\cos\phi^*=\sqrt{K^2-1.8^2}$ & $\tau=1/(K\cos\phi^*)$\\
+\midrule
+4 & 2.5 & 0.7200 & 0.8038 & 1.7349 & 0.576\\
+5 & 6.0 & 0.3000 & 0.3047 & 5.7236 & 0.175\\
+6 & 8.0 & 0.2250 & 0.2269 & 7.7949 & 0.128\\
+\bottomrule
+\end{tabular}
+\end{center}
+In case 4, $\sin\phi^*=1.8/2.5=0.72$, so $\phi^*=\arcsin0.72=0.80380$ rad ($46.05^\circ$). The relaxation rate is $\sqrt{2.5^2-1.8^2}=\sqrt{3.01}=1.7349$. Stronger coupling therefore locks faster and with a smaller lag $\phi^*$; for $K\gg\Delta\omega$, $\phi^*\simeq\Delta\omega/K$ and $\tau\simeq1/K$. For the drifting cases 1 and 2 the same quantity gives the slip rate: $\sqrt{1.8^2-1.1^2}=1.425$ and $\sqrt{1.8^2-1.6^2}=0.825$ (mean $\dot\phi$), i.e.\ slip periods $2\pi/1.425=4.41$ and $2\pi/0.825=7.62$ time units; at the critical case 3 the period diverges.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{p1_two_lock_K2.pdf}
+    \caption[Phases for six values of $K_2$]{Phases $\theta_1$ (blue), $\theta_2$ (red) for the six values of $K_2$ of Table~\ref{tab:K2}; initial conditions $\theta_1=0$, $\theta_2=\pi$ (black dots). The slope difference vanishes for $K_1+K_2>1.8$.}
+    \label{fig:K2}
+\end{figure}
+Figure~\ref{fig:phiK2} displays the same runs in terms of $\phi=\theta_1-\theta_2$: the locked cases settle on the predicted $\phi^*$ (dotted), the two weak-coupling cases keep slipping, and the critical case creeps towards $\pi/2$ from below.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{p1_two_phi_K2.pdf}
+    \caption[Phase difference for six values of $K_2$]{Phase difference $\phi(t)$ for the six cases; dotted lines are the fixed points of Eq.~\eqref{eq:lockcond}.}
+    \label{fig:phiK2}
+\end{figure}
+
+\FloatBarrier
+Recalling the \textbf{two joggers} analogy, Figure~\ref{fig:jogger} follows two runners with $\omega_1=1.0$, $\omega_2=0.8$, $K_1=1.0$, $K_2=0.5$, starting at $\theta_1=0$, $\theta_2=\pi$. Here $\sin\phi^*=0.2/1.5$, i.e.\ $\phi^*=0.1337$ rad $=7.66^\circ$, and the relaxation rate is $K\cos\phi^*=1.487$. The measured separation at $t=8$ is $0.1335$ rad.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{p1_two_jogger.pdf}
+    \caption[Two joggers on the unit circle]{Two joggers on the unit circle at six times. After $t\simeq4.6$ the pair has locked.}
+    \label{fig:jogger}
+\end{figure}
+The joggers settle into the same pace while keeping a small separation. The phase lag is $\phi^*=\arcsin\!\big(\Delta\omega/(K_1+K_2)\big)$ and the relaxation time is $\tau=1/(K\cos\phi^*)\simeq0.67$. In the simulation, the deviation from $\phi^*$ falls below $1\%$ of $\pi$ at $t\simeq4.6$.
+
+
+The numbers for the joggers follow directly from the formulas above.
+Data: $\omega_1=1.0$, $\omega_2=0.8$, $K_1=1.0$, $K_2=0.5$.
+\begin{align*}
+\Delta\omega&=\omega_1-\omega_2=0.2,\qquad K=K_1+K_2=1.5>\Delta\omega\ \Rightarrow\ \text{locking},\\
+\sin\phi^*&=\frac{0.2}{1.5}=0.13333,\qquad \phi^*=\arcsin(0.13333)=0.13373\ \text{rad}=7.66^\circ,\\
+\cos\phi^*&=\sqrt{1-0.13333^2}=0.99107,\qquad K\cos\phi^*=1.4866,\qquad \tau=\frac{1}{1.4866}=0.673,\\
+\omega^*&=\frac{K_1\omega_2+K_2\omega_1}{K_1+K_2}=\frac{1.0\cdot0.8+0.5\cdot1.0}{1.5}=0.8667 .
+\end{align*}
+Jogger~1 has the larger coupling $K_1=1.0$ and therefore adjusts more: it is slowed by $K_1\sin\phi^*=0.1333$, whereas jogger~2 is sped up by only $K_2\sin\phi^*=0.0667$, so the locked frequency $0.8667$ lies closer to $\omega_2=0.8$ than to $\omega_1=1.0$. Substituting the locked phase into the two equations gives $\dot\theta_1=\omega_1-K_1\sin\phi^*=1.0-0.13333=0.8667$ and $\dot\theta_2=\omega_2+K_2\sin\phi^*=0.8+0.06667=0.8667$, as required.
+
+\FloatBarrier
+\subsection{Frequency locking}
+\label{sec:freq2}
+When $\phi\to\phi^*$ both phases advance with the common frequency $\omega^*$. From \eqref{eq:two} with $\sin(\theta_1-\theta_2)=\sin\phi^*=\Delta\omega/(K_1+K_2)$,
+\begin{align}
+\dot\theta_1&=\omega_1-K_1\sin\phi^*,\qquad\dot\theta_2=\omega_2+K_2\sin\phi^*,\\
+\omega^*&=\omega_2+K_2\frac{\omega_1-\omega_2}{K_1+K_2}=\frac{K_1\,\omega_2+K_2\,\omega_1}{K_1+K_2}\label{eq:omegastar}
+\end{align}
+(the oscillator that is pulled harder is dragged closer to the frequency of the other one). For $K_1=K_2$ this is $\omega^*=(\omega_1+\omega_2)/2$, the \textbf{frequency-locking} expression. Equation~\eqref{eq:omegastar} gives the common frequency of a phase-locked pair, including the marginal fixed point at the threshold.
+
+\paragraph{Drifting regime.} For $|\Delta\omega|>K_1+K_2$ the phase difference rotates with mean rate $\langle\dot\phi\rangle=\mathrm{sgn}(\Delta\omega)\sqrt{\Delta\omega^2-K^2}$ (this is $2\pi/T_{\rm slip}$ from \eqref{eq:period}), so $\langle\sin\phi\rangle=(\Delta\omega-\langle\dot\phi\rangle)/K$ and the time-averaged frequencies are
+\begin{equation}\label{eq:meanfreq}
+\langle\dot\theta_1\rangle=\omega_1-K_1\frac{\Delta\omega-\langle\dot\phi\rangle}{K},\qquad
+\langle\dot\theta_2\rangle=\omega_2+K_2\frac{\Delta\omega-\langle\dot\phi\rangle}{K}.
+\end{equation}
+For $K_1=K_2$ they are $\bar\omega\pm\tfrac12\mathrm{sgn}(\Delta\omega)\sqrt{\Delta\omega^2-K^2}$ with $\bar\omega=(\omega_1+\omega_2)/2$: the two frequencies stay symmetric about $\bar\omega$ and \emph{split} as a square root below $K_c$.
+
+A numerical illustration is given in Figure~\ref{fig:flock} for $K_1=K_2=20$, for which phase locking requires $|\omega_1-\omega_2|<40$. The instantaneous frequencies are $\dot\theta_i$ themselves; dashed lines are \eqref{eq:meanfreq}.
+\begin{table}[!htbp]
+\centering
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Case & $(\omega_1,\omega_2)$ & $|\Delta\omega|$ & vs.\ $40$ & outcome & theory $\langle\dot\theta_{1,2}\rangle$ & RK4 $\langle\dot\theta_{1,2}\rangle$\\
+\midrule
+1 & $(100,200)$ & 100 & $>$ & drifting & 104.17, 195.83 & 104.16, 195.84\\
+2 & $(100,160)$ & 60 & $>$ & drifting & 107.64, 152.36 & 107.60, 152.40\\
+3 & $(100,150)$ & 50 & $>$ & drifting & 110.00, 140.00 & 110.12, 139.88\\
+4 & $(100,130)$ & 30 & $<$ & locked & 115.00 (both) & 115.00 (both)\\
+\bottomrule
+\end{tabular}
+\caption[Frequency locking for $K_1=K_2=20$]{Frequency locking for $K_1=K_2=20$. The RK4 averages are taken over $7$ time units after a transient of $1$ unit; the residual differences ($\lesssim0.1\%$) come from the finite averaging window.}
+\label{tab:flock}
+\end{table}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{p1_two_freqlock.pdf}
+    \caption[Instantaneous frequencies, $K_1=K_2=20$]{Instantaneous frequencies $\dot\theta_1$ (blue), $\dot\theta_2$ (red) for the cases of Table~\ref{tab:flock}; dashed: theoretical time averages. Only the last case locks, at $\omega^*=115$.}
+    \label{fig:flock}
+\end{figure}
+
+
+
+The locked and drifting frequencies of Table~\ref{tab:flock} can be checked in detail.
+\emph{Locked frequency from the conserved combination.} In the locked state $\dot\theta_1=\dot\theta_2=\omega^*$, and the weighted sum of Section~\ref{sec:two} gives immediately $(K_1+K_2)\,\omega^*=K_2\omega_1+K_1\omega_2$, i.e.\ \eqref{eq:omegastar}, in agreement with the route through $\sin\phi^*$ above.
+
+\emph{Drifting averages for $K_1=K_2=20$} ($K=40$, $\Delta\omega=\omega_1-\omega_2<0$ in all four cases, so $\langle\dot\phi\rangle=-\sqrt{\Delta\omega^2-K^2}$):
+\begin{center}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Case & $\Delta\omega$ & $\sqrt{\Delta\omega^2-1600}$ & $\langle\sin\phi\rangle=\dfrac{\Delta\omega-\langle\dot\phi\rangle}{40}$ & $\langle\dot\theta_1\rangle=100-20\langle\sin\phi\rangle$ & $\langle\dot\theta_2\rangle=\omega_2+20\langle\sin\phi\rangle$\\
+\midrule
+1 & $-100$ & 91.652 & $-0.20871$ & 104.174 & 195.826\\
+2 & $-60$ & 44.721 & $-0.38197$ & 107.639 & 152.361\\
+3 & $-50$ & 30.000 & $-0.50000$ & 110.000 & 140.000\\
+4 & $-30$ & locked & $-0.75000$ & \multicolumn{2}{c}{$\omega^*=\frac{20\cdot130+20\cdot100}{40}=115$}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Case~1 in full: $\sqrt{100^2-40^2}=\sqrt{8400}=91.652$; $\langle\sin\phi\rangle=(-100+91.652)/40=-0.20871$; $\langle\dot\theta_1\rangle=100+20\cdot0.20871=104.174$; $\langle\dot\theta_2\rangle=200-20\cdot0.20871=195.826$. As a check, the two averages differ by $\langle\dot\phi\rangle=-91.652$ ($104.174-195.826=-91.652$) and are symmetric about $\bar\omega=150$. In case~4 the locked phase difference is $\sin\phi^*=\Delta\omega/K=-0.75$, and indeed $\dot\theta_1=100-20(-0.75)=115=\dot\theta_2=130+20(-0.75)$.
+
+\FloatBarrier
+\subsection{Frequency-splitting bifurcation}
+The time-averaged frequency of oscillator $i$ is
+\begin{equation}
+\overline{\omega}_i=\lim_{T\to\infty}\frac1T\int_0^T\dot\theta_i\,\dd t=\lim_{T\to\infty}\frac{\theta_i(T)-\theta_i(0)}{T}.
+\end{equation}
+Plotting $\overline{\omega}_i$ against $K$ gives the \textbf{frequency-splitting bifurcation}: for $K>K_c$ the two curves coincide at $\omega^*$ and for $K<K_c$ they separate. For the simulation I integrate \eqref{eq:two} with $K_1=K_2=K/2$ by RK4 ($\Delta t=0.01$, transient $100$, averaging window $2000$) for $81$ values of $K\in[0,2]$.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{p1_two_splitting.pdf}
+    \caption[Frequency-splitting bifurcation, two oscillators]{Frequency-splitting bifurcation of two oscillators, $\omega_i=\{0.5,-0.5\}$. Symbols: RK4; lines: $\bar\omega\pm\frac12\sqrt{\Delta\omega^2-K^2}$. The largest deviation is $4.7\times10^{-4}$.}
+    \label{fig:split2}
+\end{figure}
+Here $\Delta\omega=1$, so the critical coupling is $K_c=|\omega_1-\omega_2|=1$, as seen in Figure~\ref{fig:split2}. The square-root law means that the splitting $\overline\omega_1-\overline\omega_2$ vanishes with exponent $1/2$ at $K_c$, a first example of the mean-field exponent that returns in Part~II.
+
+
+The square-root law follows from the drifting-regime formula.
+For $K_1=K_2=K/2$ the time-averaged frequencies of Section~\ref{sec:freq2} are $\overline\omega_{1,2}=\bar\omega\pm\frac12\sqrt{\Delta\omega^2-K^2}$ for $K<\Delta\omega$, so the splitting is $\overline\omega_1-\overline\omega_2=\sqrt{\Delta\omega^2-K^2}$. Factorising and expanding at $K=K_c-\kappa$, $K_c=\Delta\omega$:
+\begin{equation*}
+\Delta\omega^2-K^2=(\Delta\omega-K)(\Delta\omega+K)=\kappa\,(2\Delta\omega-\kappa)\ \Rightarrow\ \overline\omega_1-\overline\omega_2\simeq\sqrt{2\Delta\omega\,\kappa}.
+\end{equation*}
+\emph{Numerical check} ($\Delta\omega=1$, $K=0.9$): exact $\sqrt{1-0.81}=0.4359$, leading-order $\sqrt{2\cdot0.1}=0.4472$ ($2.6\%$ high); at $K=0.99$: $0.1411$ against $0.1414$. This is the same exponent $1/2$ as in the slip-time law of the previous subsection: $\overline\omega_1-\overline\omega_2=2\pi/T_{\rm slip}$, since the relative phase gains $2\pi$ per slip.
+
+\FloatBarrier
+\section{Three-oscillator system}
+\label{sec:three}
+Adding one oscillator changes the picture. I can still follow phase differences, but now I need two of them to tell where all three oscillators are relative to one another. The reduced flow lives on the torus $\mathbb{T}^2$. With all-to-all coupling $K/3$, the equations are
+\begin{equation}\label{eq:three}
+\left\{\begin{array}{l}
+\dot{\theta}_1=\omega_1+\frac{K}{3}\left(\sin \left(\theta_2-\theta_1\right)+\sin \left(\theta_3-\theta_1\right)\right), \\
+\dot{\theta}_2=\omega_2+\frac{K}{3}\left(\sin \left(\theta_3-\theta_2\right)+\sin \left(\theta_1-\theta_2\right)\right), \\
+\dot{\theta}_3=\omega_3+\frac{K}{3}\left(\sin \left(\theta_2-\theta_3\right)+\sin \left(\theta_1-\theta_3\right)\right).
+\end{array}\right.
+\end{equation}
+Since each sine appears once with each sign, $\sum_i\dot\theta_i=\sum_i\omega_i$ \emph{identically}: the centroid phase always advances at the mean natural frequency $\bar\omega=(\omega_1+\omega_2+\omega_3)/3$. This has a useful consequence stated here once and used below: \textbf{in any globally locked state the common frequency is exactly $\bar\omega$}, whatever $K$ is.
+
+Writing the adjacent phase differences as $\phi_1=\theta_2-\theta_1$ and $\phi_2=\theta_3-\theta_2$, and the corresponding detunings as $\Omega_1=\omega_2-\omega_1$ and $\Omega_2=\omega_3-\omega_2$, gives
+\begin{equation}\label{eq:red3}
+\left\{\begin{array}{l}
+ \dot{\phi}_1=f(\phi_1,\phi_2)=\Omega_1+\frac{K}{3}\left(-2 \sin \phi_1+\sin \phi_2-\sin \left(\phi_1+\phi_2\right)\right), \\
+\dot{\phi}_2=g(\phi_1,\phi_2)=\Omega_2+\frac{K}{3}\left(-2 \sin \phi_2+\sin \phi_1-\sin \left(\phi_1+\phi_2\right)\right).
+\end{array}\right.
+\end{equation}
+At an equilibrium of \eqref{eq:red3}, $\dot\phi_1=\dot\phi_2=0$. Subtracting the two stationarity conditions gives
+\begin{equation}\label{eq:alpha}
+\Omega_2-\Omega_1=K\left[\sin\phi_2-\sin\phi_1\right]\quad\Longrightarrow\quad\sin\phi_2-\sin\phi_1=\frac{\Omega_2-\Omega_1}{K}\equiv\alpha .
+\end{equation}
+
+
+The reduction proceeds as follows.
+With $\phi_1=\theta_2-\theta_1$, $\phi_2=\theta_3-\theta_2$ we have $\theta_3-\theta_1=\phi_1+\phi_2$, and the six sines of \eqref{eq:three} become $\sin(\theta_2-\theta_1)=\sin\phi_1$, $\sin(\theta_3-\theta_2)=\sin\phi_2$, $\sin(\theta_3-\theta_1)=\sin(\phi_1+\phi_2)$ and their negatives.
+\begin{align*}
+\dot\phi_1&=\dot\theta_2-\dot\theta_1=\Omega_1+\frac K3\Big[\big(\sin\phi_2-\sin\phi_1\big)-\big(\sin\phi_1+\sin(\phi_1+\phi_2)\big)\Big]\\
+&=\Omega_1+\frac K3\big[-2\sin\phi_1+\sin\phi_2-\sin(\phi_1+\phi_2)\big],\\
+\dot\phi_2&=\dot\theta_3-\dot\theta_2=\Omega_2+\frac K3\Big[\big(-\sin\phi_2-\sin(\phi_1+\phi_2)\big)-\big(\sin\phi_2-\sin\phi_1\big)\Big]\\
+&=\Omega_2+\frac K3\big[-2\sin\phi_2+\sin\phi_1-\sin(\phi_1+\phi_2)\big].
+\end{align*}
+(In each bracket, the first parenthesis comes from the equation of the oscillator with the larger index, the second from the other one.) Setting both to zero and subtracting the first from the second, the terms in $\sin(\phi_1+\phi_2)$ cancel and the rest combines:
+\begin{equation*}
+0=\Omega_2-\Omega_1+\frac K3\big[(-2\sin\phi_2-\sin\phi_2)+(\sin\phi_1+2\sin\phi_1)\big]=\Omega_2-\Omega_1-K(\sin\phi_2-\sin\phi_1),
+\end{equation*}
+which is \eqref{eq:alpha}. Adding instead of subtracting gives $\Omega_1+\Omega_2-\frac K3\big[\sin\phi_1+\sin\phi_2+2\sin(\phi_1+\phi_2)\big]=0$; this is the second relation used for $\Omega_1=-\Omega_2$ below.
+
+\textbf{Case 1: $\Omega_1=\Omega_2\equiv\Omega$} (equally spaced frequencies). Then $\alpha=0$ for every $K$, so $\sin\phi_2=\sin\phi_1$ and
+\begin{equation}
+\phi_2=\begin{cases}\phi_1 & \text{(diagonal branch)}\\ \pi-\phi_1 & \text{(anti-diagonal branch)}\end{cases}\pmod{2\pi}
+\end{equation}
+
+
+\subsection{Fixed points}
+\paragraph{Diagonal branch $\phi_1=\phi_2=\phi$.} Both stationarity conditions reduce to
+\begin{equation}\label{eq:g}
+g_0(\phi)\equiv\sin\phi+\sin2\phi=\frac{3\Omega}{K}\equiv a .
+\end{equation}
+The function $g_0$ is plotted in Figure~\ref{fig:diag}a. For $K\to\infty$ ($a=0$): $\sin\phi\,(2\cos\phi+1)=0$, so $\phi\in\{0,\pi,\pm2\pi/3\}$ and the fixed points on the diagonal are
+\begin{equation}
+(\phi_1,\phi_2)\in\left\{(0,0),\;(\pi,\pi),\;(2\pi/3,2\pi/3),\;(4\pi/3,4\pi/3)\right\}.
+\end{equation}
+
+Both branches are obtained directly from \eqref{eq:red3}.
+Substituting $\phi_1=\phi_2=\phi$ into \eqref{eq:red3} and using $\sin(\phi_1+\phi_2)=\sin2\phi$ gives
+\begin{equation*}
+0=\Omega+\frac K3\big[-2\sin\phi+\sin\phi-\sin2\phi\big]=\Omega-\frac K3\big[\sin\phi+\sin2\phi\big]\ \Rightarrow\ \sin\phi+\sin2\phi=\frac{3\Omega}K .
+\end{equation*}
+The second equation gives the same condition, so the diagonal is invariant. For $K\to\infty$: $\sin\phi+\sin2\phi=\sin\phi\,(1+2\cos\phi)=0$, hence $\sin\phi=0$ ($\phi=0,\pi$) or $\cos\phi=-\tfrac12$ ($\phi=2\pi/3,\,4\pi/3$).
+
+\emph{Anti-diagonal branch:} for $\phi_2=\pi-\phi_1$ we have $\sin\phi_2=\sin\phi_1$ and $\sin(\phi_1+\phi_2)=\sin\pi=0$, so $\dot\phi_1=\Omega+\frac K3(-2\sin\phi_1+\sin\phi_1)=\Omega-\frac K3\sin\phi_1$; the condition $\dot\phi_1=0$ is $\sin\phi_1=3\Omega/K$, which can only be met for $K\geq3|\Omega|$. At $K=3\Omega$, $\phi_1=\pi/2$ and $\phi_2=\pi-\pi/2=\pi/2$: the anti-diagonal points reach the diagonal point $(\pi/2,\pi/2)$, where $g_0(\pi/2)=1+0=1=3\Omega/K$, consistent with the diagonal equation.
+\paragraph{Anti-diagonal branch $\phi_2=\pi-\phi_1$.} Here $\sin(\phi_1+\phi_2)=0$ and $\sin\phi_2=\sin\phi_1$, both stationarity conditions give $\Omega-\tfrac{K}{3}\sin\phi_1=0$, i.e.
+\begin{equation}\label{eq:anti}
+\sin\phi_1=\frac{3\Omega}{K},\qquad (\phi_1,\phi_2)=(b,\pi-b)\ \text{or}\ (\pi-b,b),\quad b=\arcsin\frac{3\Omega}{K},\quad K\ge3|\Omega|.
+\end{equation}
+These two points tend to $(0,\pi)$ and $(\pi,0)$ for $K\to\infty$ and approach $(\pi/2,\pi/2)$ as $K\to3\Omega$. In total the flow has six equilibria for large $K$: this is consistent with the Euler characteristic of the torus, $\chi(\mathbb{T}^2)=0$, since the indices add up to $(+1)+(+1)+(+1)+(-1)\times3=0$.
+
+\subsection{Linear stability analysis}
+The classification for a planar system is based on the Jacobian $J_{ij}=\partial f_i/\partial\phi_j$ of \eqref{eq:red3}, whose characteristic equation is $\lambda^2-\mathrm{tr}(J)\lambda+\det(J)=0$,
+\begin{equation}
+J=\frac{K}{3}\begin{pmatrix}
+-2\cos\phi_1-\cos(\phi_1+\phi_2) & \cos\phi_2-\cos(\phi_1+\phi_2)\\
+\cos\phi_1-\cos(\phi_1+\phi_2) & -2\cos\phi_2-\cos(\phi_1+\phi_2)
+\end{pmatrix}.
+\end{equation}
+The eigenvalues $\lambda_{1,2}$ classify the equilibria as follows.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$\det J<0$ & $\lambda_1\lambda_2<0$ & saddle (unstable)\\
+$\det J>0,\ \mathrm{tr}J<0$ & both $\mathrm{Re}\lambda<0$ & stable node / focus (sink)\\
+$\det J>0,\ \mathrm{tr}J>0$ & both $\mathrm{Re}\lambda>0$ & unstable node / focus (source)\\
+$\det J=0$ & some $\lambda=0$ & degenerate: nonlinear terms needed\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\paragraph{Eigenvalues on the diagonal.} For $\phi_1=\phi_2=\phi$ the Jacobian has the form $\begin{pmatrix}A&B\\B&A\end{pmatrix}$ and its eigenvectors are $(1,1)$ (along the invariant line) and $(1,-1)$ (transverse to it):
+\begin{equation}\label{eq:lams}
+\lambda_\parallel=A+B=-\frac{K}{3}\left(\cos\phi+2\cos2\phi\right)=-\frac{K}{3}\,g_0'(\phi),\qquad
+\lambda_\perp=A-B=-K\cos\phi ,
+\end{equation}
+with $A=\tfrac K3(-2\cos\phi-\cos2\phi)$ and $B=\tfrac K3(\cos\phi-\cos2\phi)$.
+
+
+The Jacobian and its eigenvalues are obtained as follows.
+Differentiate $f=\Omega_1+\frac K3[-2\sin\phi_1+\sin\phi_2-\sin(\phi_1+\phi_2)]$:
+\begin{equation*}
+\frac{\partial f}{\partial\phi_1}=\frac K3\big[-2\cos\phi_1-\cos(\phi_1+\phi_2)\big],\qquad
+\frac{\partial f}{\partial\phi_2}=\frac K3\big[\cos\phi_2-\cos(\phi_1+\phi_2)\big],
+\end{equation*}
+and analogously for $g$, which gives the matrix $J$ above. On the diagonal $\phi_1=\phi_2=\phi$ the entries are $J_{11}=J_{22}=A$, $J_{12}=J_{21}=B$ with $A=\frac K3(-2\cos\phi-\cos2\phi)$, $B=\frac K3(\cos\phi-\cos2\phi)$. A matrix $\begin{pmatrix}A&B\\B&A\end{pmatrix}$ maps $(1,\pm1)^{\!\top}$ to $(A\pm B)(1,\pm1)^{\!\top}$, hence
+\begin{align*}
+\lambda_\parallel&=A+B=\frac K3\big(-\cos\phi-2\cos2\phi\big),\\
+\lambda_\perp&=A-B=\frac K3\big(-3\cos\phi\big)=-K\cos\phi,\qquad \det J=A^2-B^2,\quad \mathrm{tr}J=2A .
+\end{align*}
+Values at the four $K\to\infty$ points (with $\cos2\phi$ evaluated at twice the angle):
+\begin{center}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$\phi$ & $\cos\phi$ & $\cos2\phi$ & $A/K$ & $B/K$ & $\lambda_\parallel/K=(A+B)/K$ & $\lambda_\perp/K=(A-B)/K$\\
+\midrule
+$0$ & $1$ & $1$ & $-1$ & $0$ & $-1$ & $-1$\\
+$2\pi/3$ & $-\frac12$ & $-\frac12$ & $\frac12$ & $0$ & $\frac12$ & $\frac12$\\
+$\pi$ & $-1$ & $1$ & $\frac13$ & $-\frac23$ & $-\frac13$ & $1$\\
+$4\pi/3$ & $-\frac12$ & $-\frac12$ & $\frac12$ & $0$ & $\frac12$ & $\frac12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $\phi=\pi$: $\det J=A^2-B^2=K^2(\tfrac19-\tfrac49)=-K^2/3$ and $\mathrm{tr}J=2K/3$, as in the table below. For $\phi=0$: $\det J=K^2$, $\mathrm{tr}J=-2K$. Figure~\ref{fig:diag}c shows how the two eigenvalues vary along the diagonal.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{p1_three_diag.pdf}
+    \caption[Diagonal branch: $g_0(\phi)$ and eigenvalues]{Diagonal branch for $\Omega_1=\Omega_2$. (a)~$g_0(\phi)=\sin\phi+\sin2\phi$ and three levels $a=3\Omega/K$. (b)~Number of roots of $g_0=a$ on the circle; dotted lines mark $\pm a_1$ (red) and $\pm a_2$ (light blue). (c)~Eigenvalues $\lambda_\perp/K=-\cos\phi$ (red) and $\lambda_\parallel/K=-g_0'/3$ (blue) along the diagonal; dots: the four fixed points at $K\to\infty$.}
+    \label{fig:diag}
+\end{figure}
+
+\paragraph{The four diagonal points at $K\to\infty$.} Evaluating \eqref{eq:lams}:
+\begin{center}
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+point & $B$ & $(\lambda_\parallel,\lambda_\perp)$ & $\det J$ & $\mathrm{tr}J$ & type\\
+\midrule
+$(0,0)$ & $0$ & $(-K,-K)$ & $K^2$ & $-2K$ & stable star node\\
+$(\tfrac{2\pi}{3},\tfrac{2\pi}{3})$ & $0$ & $(\tfrac K2,\tfrac K2)$ & $\tfrac{K^2}{4}$ & $K$ & unstable star node\\
+$(\pi,\pi)$ & $-\tfrac{2K}{3}$ & $(-\tfrac K3,K)$ & $-\tfrac{K^2}{3}$ & $\tfrac{2K}{3}$ & saddle\\
+$(\tfrac{4\pi}{3},\tfrac{4\pi}{3})$ & $0$ & $(\tfrac K2,\tfrac K2)$ & $\tfrac{K^2}{4}$ & $K$ & unstable star node\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $K>0$ the two splay states, $(2\pi/3,2\pi/3)$ and $(4\pi/3,4\pi/3)$, are unstable. At these points $B=0$ and the Jacobian is proportional to the identity, so they are star nodes. For the anti-diagonal points the Jacobian at $(b,\pi-b)$ has
+\begin{equation}
+\det J=-\frac{K^2}{3}\cos^2b,\qquad \mathrm{tr}J=\frac{2K}{3},
+\end{equation}
+hence these two points are saddles for every $K>3|\Omega|$.
+
+The anti-diagonal Jacobian is evaluated in the same way.
+At $(b,\pi-b)$: $\phi_1+\phi_2=\pi$, $\cos(\phi_1+\phi_2)=-1$, $\cos\phi_1=\cos b\equiv c$, $\cos\phi_2=\cos(\pi-b)=-c$. Hence
+\begin{equation*}
+J=\frac K3\begin{pmatrix}-2c+1&-c+1\\ c+1&2c+1\end{pmatrix},\qquad
+\mathrm{tr}J=\frac K3\cdot2=\frac{2K}3,
+\end{equation*}
+\begin{equation*}
+\det J=\frac{K^2}9\Big[(1-2c)(1+2c)-(1-c)(1+c)\Big]=\frac{K^2}9\big[(1-4c^2)-(1-c^2)\big]=-\frac{K^2}3c^2 .
+\end{equation*}
+So $\det J<0$ whenever $c=\cos b\neq0$, i.e.\ for $K>3|\Omega|$: a saddle. At $K=3|\Omega|$, $c=0$ and $\det J=0$ (the pitchfork).
+
+\subsection{Bifurcations as the coupling decreases}
+Equation~\eqref{eq:g} and the eigenvalues \eqref{eq:lams} give the entire bifurcation scenario analytically. Writing $c=\cos\phi$ in $g_0'(\phi)=\cos\phi+2\cos2\phi=0$ gives $4c^2+c-2=0$, with roots $c_\pm=(-1\pm\sqrt{33})/8$. The critical values of $g_0$ are
+\begin{equation}\label{eq:a12}
+a_1=\max g_0=\sqrt{1-c_+^2}\,(1+2c_+)=1.760173,\qquad a_2=\left|g_0(\arccos c_-)\right|=0.369009 .
+\end{equation}
+With $a=3\Omega/K$ and the signs of \eqref{eq:lams}, the sequence for decreasing $K$ is:
+\begin{enumerate}[(i)]
+    \item $K_{\rm SN2}=3\Omega/a_2=8.130\,\Omega$. On the diagonal the saddle that started at $(\pi,\pi)$ and the unstable node that started at $(4\pi/3,4\pi/3)$ collide and annihilate ($\lambda_\parallel=0$): a saddle-node bifurcation.
+    \item $K_{\rm PF}=3\Omega$. The transverse eigenvalue $\lambda_\perp=-K\cos\phi$ of the diagonal point that started at $(2\pi/3,2\pi/3)$ changes sign when that point passes $\phi=\pi/2$ (which is exactly where $g_0=1$, i.e.\ $K=3\Omega$). At the same moment the two anti-diagonal saddles \eqref{eq:anti} reach $(\pi/2,\pi/2)$ and merge into it. Before: one source flanked by two saddles ($+1-1-1=-1$); after: one saddle ($-1$). This is a \textbf{pitchfork bifurcation} (of the inverted, ``subcritical'' type) in which a source turns into a saddle.
+    \item $K_{\rm SN1}=3\Omega/a_1=1.7044\,\Omega$. The stable node (the continuation of $(0,0)$) and the saddle (continuation of the $(2\pi/3,2\pi/3)$ branch) annihilate: the last fixed points disappear and for $K<K_{\rm SN1}$ there is no equilibrium at all and no locking.
+\end{enumerate}
+The number of fixed points on the torus is therefore $6$ for $K>8.130\,\Omega$, $4$ for $3\Omega<K<8.130\,\Omega$, $2$ for $1.704\,\Omega<K<3\Omega$ and $0$ below.
+
+
+The critical values and the three bifurcation couplings follow from the extrema of $g_0$.
+\emph{Extrema of $g_0$.} With $\cos2\phi=2\cos^2\phi-1$, $g_0'(\phi)=\cos\phi+2\cos2\phi=4\cos^2\phi+\cos\phi-2$. Setting $c=\cos\phi$:
+\begin{equation*}
+4c^2+c-2=0\ \Rightarrow\ c_\pm=\frac{-1\pm\sqrt{1+32}}{8}=\frac{-1\pm\sqrt{33}}8,\qquad c_+=0.593070,\quad c_-=-0.843070 .
+\end{equation*}
+\emph{Values.} For $c_+$: $\sin\phi=\sqrt{1-c_+^2}=0.805151$ (choosing $\phi\in(0,\pi)$) and $g_0=\sin\phi\,(1+2c)=0.805151\times2.186141=1.760173=a_1$ (the maximum). For $c_-$: $\sin\phi=\sqrt{1-c_-^2}=0.537803$ and $g_0=0.537803\times(1-1.686141)=-0.369009$, so $a_2=|g_0|=0.369009$ (the local extremum of the other sign, at $\phi=\arccos c_-=2.5738$ and its mirror image).
+
+\emph{Couplings.} A root of $g_0(\phi)=a=3\Omega/K$ is created or destroyed where $a$ equals an extremal value of $g_0$:
+\begin{align*}
+K_{\rm SN2}&=\frac{3\Omega}{a_2}=\frac{3}{0.369009}\,\Omega=8.1299\,\Omega,\\
+K_{\rm PF}&=\frac{3\Omega}{g_0(\pi/2)}=\frac{3\Omega}{1}=3\Omega,\\
+K_{\rm SN1}&=\frac{3\Omega}{a_1}=\frac{3}{1.760173}\,\Omega=1.7044\,\Omega .
+\end{align*}
+For $\Omega=3$ these are $24.39$, $9$ and $5.1131$. A stable fixed point exists for every $K>K_{\rm SN1}$ (the third event of the sequence), so $K_{\rm SN1}$ is the global locking threshold used in Section~\ref{sec:globthr}.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{p1_three_bif.pdf}
+    \caption[Fixed points against $K/\Omega$, $\Omega_1=\Omega_2$]{All fixed points of \eqref{eq:red3} for $\Omega_1=\Omega_2=1$ against $K/\Omega$ (obtained numerically for $K/\Omega\in[1.2,20]$), coloured by type from the numerical Jacobian. (a)~$\phi_1^*$. (b)~$\phi_1^*-\phi_2^*$ (zero on the diagonal): the pitchfork at $K=3\Omega$ is visible as the splitting of the anti-diagonal saddles. Dotted lines: $K_{\rm SN1}$, $K_{\rm PF}$, $K_{\rm SN2}$ of the text.}
+    \label{fig:bif3}
+\end{figure}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{p1_three_portraits.pdf}
+    \caption[Phase portraits on the torus]{Phase portraits of \eqref{eq:red3} on $[0,2\pi]^2$ for $\Omega_1=\Omega_2=1$: (a)~$K/\Omega=30$ (six fixed points), (b)~$6$ (four), (c)~$2.5$ (two), (d)~$1.4<K_{\rm SN1}/\Omega$ (none, all orbits drift). Red circle: stable node; blue square: unstable node; black triangle: saddle.}
+    \label{fig:port3}
+\end{figure}
+The numerical scan underlying Figure~\ref{fig:bif3} locates the changes of the number of fixed points at $K/\Omega\simeq1.7$, $3.0$ and $8.1$ (grid resolution $0.025$ to $0.1$), in agreement with the closed forms $1.7044$, $3$ and $8.130$.
+
+\FloatBarrier
+\textbf{Case 2: $\Omega_1=-\Omega_2\equiv\Omega$.} Now $\Omega_1+\Omega_2=0$. The difference of the stationarity conditions \eqref{eq:alpha} gives $\sin\phi_1-\sin\phi_2=2\Omega/K$ and their sum gives $\sin\phi_1+\sin\phi_2+2\sin(\phi_1+\phi_2)=0$. With $u=(\phi_1+\phi_2)/2$ and $v=(\phi_1-\phi_2)/2$,
+\begin{align}
+&2\sin u\,\cos v+4\sin u\cos u=2\sin u\left(\cos v+2\cos u\right)=0,\label{eq:fact}\\
+&\sin\phi_1-\sin\phi_2=2\cos u\,\sin v=\frac{2\Omega}{K}.\label{eq:diff}
+\end{align}
+
+
+For $\Omega_1=-\Omega_2$ the two stationarity conditions simplify as follows.
+The sum condition derived above (with $\Omega_1+\Omega_2=0$) reads $\sin\phi_1+\sin\phi_2+2\sin(\phi_1+\phi_2)=0$. The change of variables $u=(\phi_1+\phi_2)/2$, $v=(\phi_1-\phi_2)/2$ (so $\phi_{1,2}=u\pm v$) uses
+\begin{align*}
+\sin\phi_1+\sin\phi_2&=2\sin u\cos v, & \sin\phi_1-\sin\phi_2&=2\cos u\sin v,\\
+\sin(\phi_1+\phi_2)&=\sin2u=2\sin u\cos u.
+\end{align*}
+which gives \eqref{eq:fact}, $2\sin u(\cos v+2\cos u)=0$. The difference condition \eqref{eq:alpha} with $\Omega_1=\Omega$, $\Omega_2=-\Omega$ reads $-2\Omega=K(\sin\phi_2-\sin\phi_1)$, i.e.\ $\sin\phi_1-\sin\phi_2=2\Omega/K$, which is \eqref{eq:diff}. A product vanishes only if a factor does, so the equilibria split into the two branches B1 ($\sin u=0$) and B2 ($\cos v+2\cos u=0$).
+\paragraph{Branch B1: $\sin u=0$.} Then $\phi_2=-\phi_1$ and \eqref{eq:diff} reduces to $\sin\phi_1=\Omega/K$. The fixed points exist for $K\geq|\Omega|$ and are, with $a=\arcsin(\Omega/K)$,
+\begin{equation}
+P_s=(a,-a),\qquad P_u=(\pi-a,\,a-\pi).
+\end{equation}
+The Jacobian at $(\phi,-\phi)$ has eigenvalues $-K\cos\phi$ and $-\tfrac K3(\cos\phi+2)$ (verified at random points to $9\times10^{-16}$). For $P_s$, $\cos a=\sqrt{1-(\Omega/K)^2}>0$ and \emph{both} eigenvalues are negative, so $P_s$ is a \textbf{stable node for every $K>|\Omega|$}. For $P_u$, $\cos\phi=-\cos a<0$ and the eigenvalues are $+K\cos a>0$ and $-\tfrac K3(2-\cos a)<0$: a saddle. The two points are created together in a saddle-node bifurcation at $K=|\Omega|$ (where $\cos a=0$).
+
+\paragraph{Branch B2: $\cos v+2\cos u=0$.} Eliminating $\cos u$ in \eqref{eq:diff}, $-\sin v\cos v=2\Omega/K$, i.e.\ with $\delta=\phi_2-\phi_1=-2v$,
+\begin{equation}\label{eq:B2}
+\sin\delta=\frac{4\Omega}{K},\qquad
+\phi_{1,2}=u\mp\frac{\delta}{2},\quad u=\pm\arccos\!\Big(-\tfrac12\cos\tfrac\delta2\Big),\quad\delta\in\Big\{\arcsin\frac{4\Omega}{K},\ \pi-\arcsin\frac{4\Omega}{K}\Big\}.
+\end{equation}
+This gives four fixed points (two signs of $u$, two values of $\delta$) which exist only for $K\geq4|\Omega|$, where they are born pairwise in saddle-node bifurcations ($\delta=\pi/2$ is a double root). The closed form \eqref{eq:B2} reproduces the fixed points found numerically with residuals below $2\times10^{-15}$; for $K\to\infty$ they tend to $(2\pi/3,2\pi/3)$, $(4\pi/3,4\pi/3)$, $(0,\pi)$ and $(\pi,0)$.
+
+The eigenvalues on B1 and the solution on B2 are obtained as follows.
+\emph{B1.} At $(\phi,-\phi)$: $\phi_1+\phi_2=0$, $\cos(\phi_1+\phi_2)=1$, $\cos\phi_2=\cos\phi$. Then $J_{11}=J_{22}=\frac K3(-2\cos\phi-1)=A$ and $J_{12}=J_{21}=\frac K3(\cos\phi-1)=B$, so again $\lambda=A\pm B$:
+\begin{equation*}
+\lambda_\perp=A-B=-K\cos\phi,\qquad\lambda_\parallel=A+B=\frac K3\big(-2\cos\phi-1+\cos\phi-1\big)=-\frac K3(\cos\phi+2).
+\end{equation*}
+At $P_s$, $\cos\phi=+\cos a>0$ so both are negative (the second is negative for any $\cos\phi$, since $\cos\phi+2\geq1$); at $P_u$, $\cos\phi=-\cos a$ gives $\lambda_\perp=+K\cos a>0$ and $\lambda_\parallel=-\frac K3(2-\cos a)<0$. Numerically, for $\Omega=1$, $K=5.5$: $a=\arcsin(1/5.5)=0.182835$ and the eigenvalues at $P_s$ are $-K\cos a=-5.4083$ and $-\frac K3(\cos a+2)=-5.4694$ (both negative); at $P_u$ they are $+5.4083$ and $-1.8639$.
+
+\emph{B2.} On this branch $\cos u=-\tfrac12\cos v$. Substituting into \eqref{eq:diff} gives $-\cos v\sin v=2\Omega/K$, so $\sin 2v=-4\Omega/K$. Since $\delta=-2v$, this gives $\sin\delta=4\Omega/K$. The cosine is even, so $\cos v=\cos(\delta/2)$ and
+\begin{equation*}
+\cos u=-\tfrac12\cos\tfrac\delta2,\qquad u=\pm\arccos\!\big(-\tfrac12\cos\tfrac\delta2\big),\qquad \phi_{1,2}=u\mp\tfrac\delta2 .
+\end{equation*}
+For $\Omega=1$, $K=5.5$: $\sin\delta=4/5.5=0.727273$, so $\delta\in\{0.81434,\ \pi-0.81434=2.32725\}$ and
+\begin{center}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\delta$ & $u$ & $(\phi_1,\phi_2)$ & eigenvalues of $J$ & type\\
+\midrule
+0.81434 & $+2.0478$ & $(1.6406,\,2.4550)$ & $1.453,\ 3.760$ & unstable node\\
+0.81434 & $-2.0478$ & $(-2.4550,\,-1.6406)$ & $1.453,\ 3.760$ & unstable node\\
+2.32725 & $+1.7701$ & $(0.6065,\,2.9337)$ & $-1.272,\ 5.226$ & saddle\\
+2.32725 & $-1.7701$ & $(-2.9337,\,-0.6065)$ & $-1.272,\ 5.226$ & saddle\\
+\bottomrule
+\end{tabular}
+\end{center}
+The residual of \eqref{eq:red3} at these four points is below $2\times10^{-15}$. Together with the two B1 points this makes the six equilibria for $K>4\Omega$: one sink ($P_s$), two sources and three saddles, with index sum $(+1)+(+1)+(+1)+(-1)+(-1)+(-1)=0=\chi(\mathbb T^2)$.
+
+\paragraph{Stability of B2.} Figure~\ref{fig:mirror} shows all fixed points of \eqref{eq:red3} for $\Omega_1=1$, $\Omega_2=-1$ over $K/\Omega\in[0.7,14]$ (260 values). For $K<\Omega$ there are none, for $\Omega<K<4\Omega$ there are two ($P_s$ and $P_u$), and for $K>4\Omega$ six. The four B2 points are two unstable nodes and two saddles for all $K$ that I examined (e.g.\ at $K=5.5\Omega$ the eigenvalues are $(3.76,1.45)$ and $(-1.27,5.23)$). The index sum is $+1+2-3=0$. Among the equilibria found in the sweep, the stable node $P_s$ on branch B1 is the only attracting one.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{p1_three_mirror.pdf}
+    \caption[Fixed points for $\Omega_1=-\Omega_2$]{All fixed points for $\Omega_1=-\Omega_2=1$: (a)~$\phi_1^*$, (b)~$\phi_2^*$ (mod $2\pi$). Thin grey line: $\pm\arcsin(\Omega/K)$ of branch B1. Light blue dotted lines: $K=\Omega$ (birth of $P_s,P_u$) and $K=4\Omega$ (birth of the B2 quadruple). Only the red points (the stable node $P_s$) are attractors.}
+    \label{fig:mirror}
+\end{figure}
+
+\FloatBarrier
+\section[Locking of Three Oscillators]{Phase and Frequency Locking of Three Oscillators}
+\subsection{Definitions}
+For three oscillators the two kinds of locking no longer coincide. Using the mean frequencies $\overline{\omega}_i=\lim_{T\to\infty}[\theta_i(T)-\theta_i(0)]/T$:
+\begin{enumerate}
+    \item \textbf{Global locking} (phase locking and frequency locking of all three): $\dot\phi_1=\dot\phi_2=0$, i.e.\ the trajectory reaches a stable fixed point of \eqref{eq:red3}. Then $\overline\omega_1=\overline\omega_2=\overline\omega_3=\bar\omega$ exactly (Section~\ref{sec:three}).
+    \item \textbf{Partial locking}: two oscillators have the same mean frequency while the third differs, e.g.\ $\overline\omega_2=\overline\omega_3\neq\overline\omega_1$. The reduced flow is then on a limit cycle (the pair keeps a fixed mutual phase while the third slips), not on a fixed point.
+    \item \textbf{No locking}: three different mean frequencies.
+\end{enumerate}
+
+
+\subsection{Global locking thresholds}
+\label{sec:globthr}
+The global locking threshold $K_c^{\rm glob}$ is the largest $K$ at which \eqref{eq:red3} no longer has a stable fixed point. For $\Omega_1=\Omega_2=\Omega$ it follows from \eqref{eq:a12}:
+\begin{equation}\label{eq:Kc3}
+K_c^{\rm glob}=\frac{3\Omega}{a_1}=1.7044\,\Omega ,\qquad\text{i.e.}\qquad K_c^{\rm glob}=0.852\,(\omega_3-\omega_1).
+\end{equation}
+For general $(\Omega_1,\Omega_2)$ I find it by bisection on the existence of a stable fixed point and I verify it by simulation. Table~\ref{tab:Kc3} lists the three frequency sets used in the simulations ($\omega_i=\{-3,-1.2,-0.6\}$, $\{-3,0,3\}$, $\{-3,0,2.7\}$). For the equally spaced set, $\Omega=3$ and \eqref{eq:Kc3} predicts $K_c^{\rm glob}=5.113135$, and the bisection returns $5.113135$ (the two numbers agree to $1.6\times10^{-8}$). In all three cases the simulated mean frequencies are identical, to better than $10^{-12}$ for $K>K_c^{\rm glob}$, and equal to $\bar\omega$.
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\omega_i$ & $(\Omega_1,\Omega_2)$ & $K_c^{\rm glob}$ (fixed points) & first locked $K$ (sim.) & $\bar\omega$, $\overline\omega_i$ at $K=10$\\
+\midrule
+$\{-3,0,3\}$ & $(3,3)$ & $5.1131$ & $5.2$ & $0$, $0$\\
+$\{-3,-1.2,-0.6\}$ & $(1.8,0.6)$ & $2.1493$ & $2.2$ & $-1.6$, $-1.6000000000006$\\
+$\{-3,0,2.7\}$ & $(3,2.7)$ & $4.8605$ & $4.9$ & $-0.1$, $-0.1000000000000$\\
+\bottomrule
+\end{tabular}
+\caption[Global locking thresholds, three oscillators]{Global locking thresholds. The two methods agree within the resolution of the simulation grid. Parameters of the simulation: RK4, $\Delta t=0.02$, transient $150$, averaging window $1500$, $101$ values of $K\in[0,10]$.}
+\label{tab:Kc3}
+\end{table}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{p1_three_splitting.pdf}
+    \caption[Frequency splitting, three oscillators]{Frequency-splitting diagrams for three oscillators: $\overline\omega_1$ (blue circles), $\overline\omega_2$ (black squares), $\overline\omega_3$ (red triangles). Dashed: $\bar\omega$; dotted light blue: $K_c^{\rm glob}$ of Table~\ref{tab:Kc3}.}
+    \label{fig:split3}
+\end{figure}
+Figure~\ref{fig:split3} shows the three diagrams. In (a) oscillators 2 and 3 (spacing $0.6$) lock first, at $K\simeq1.0$, \emph{before} oscillator 1 joins at $K=2.149$: this is partial locking. This is consistent with the two-oscillator criterion applied to the isolated pair, whose effective coupling is $K/3+K/3=2K/3>0.6$, i.e.\ $K>0.9$. In (b) the equally spaced set locks all three at once (within the grid), as expected for $\Omega_1=\Omega_2$, and in (c) the upper pair (oscillators 2 and 3, spacing $2.7$) locks at $K\simeq4.6$, shortly before global locking at $4.86$.
+
+\subsection{A locked run}
+For this example I use $\omega_i=\{1.0,0.5,0.2\}$ (so $\Omega_1=-0.5$, $\Omega_2=-0.3$) and $K=3$. Searching for fixed points gives four equilibria: one stable node, one unstable node and two saddles, with the stable node at $(\phi_1^*,\phi_2^*)=(-0.16822,-0.10093)$. Integrating \eqref{eq:three} from $\theta_1=0$, $\theta_3=\pi$ and six values of $\theta_2(0)\in\{\pi/8,\pi/6,\pi/3,\pi/2,2\pi/3,6\pi/7\}$, every trajectory converges to this fixed point; at $t=40$ the largest deviation of $(\phi_1,\phi_2)$ from the prediction over the six runs is $1.7\times10^{-14}$, and the common frequency is $0.566667=\bar\omega$ (Figure~\ref{fig:lock3}).
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{p1_three_locking.pdf}
+    \caption[Global locking of three oscillators]{Global locking for $\omega_i=\{1.0,0.5,0.2\}$, $K=3$, $\theta_1(0)=0$, $\theta_3(0)=\pi$ and six values of $\theta_2(0)$. (a)~Phases in the frame rotating at $\bar\omega$: they become constant. (b), (c)~$\phi_1$ and $\phi_2$ converge to the stable fixed point (dashed).}
+    \label{fig:lock3}
+\end{figure}
+
+The locked state of this run can also be verified by hand.
+Data: $\Omega_1=\omega_2-\omega_1=-0.5$, $\Omega_2=\omega_3-\omega_2=-0.3$, $K=3$, so $K/3=1$. The stable node is $(\phi_1^*,\phi_2^*)=(-0.168217,\,-0.100929)$. The three sines needed are
+\begin{gather*}
+\sin\phi_1^*=-0.167425,\qquad\sin\phi_2^*=-0.100758,\\
+\sin(\phi_1^*+\phi_2^*)=\sin(-0.269146)=-0.265909 .
+\end{gather*}
+\emph{Stationarity.} $\dot\phi_1=-0.5+\big[-2(-0.167425)+(-0.100758)-(-0.265909)\big]=-0.5+0.500001\approx0$ and $\dot\phi_2=-0.3+\big[-2(-0.100758)+(-0.167425)-(-0.265909)\big]=-0.3+0.300000\approx0$.
+
+\emph{Relation \eqref{eq:alpha}:} $\sin\phi_2^*-\sin\phi_1^*=-0.100758+0.167425=0.066667=(\Omega_2-\Omega_1)/K=0.2/3$.
+
+\emph{Common frequency.} $\dot\theta_1=\omega_1+\frac K3\big[\sin\phi_1^*+\sin(\phi_1^*+\phi_2^*)\big]=1.0-0.167425-0.265909=0.566666$, $\dot\theta_2=\omega_2+\frac K3\big[\sin\phi_2^*-\sin\phi_1^*\big]=0.5+0.066667=0.566667$ and $\dot\theta_3=\omega_3+\frac K3\big[-\sin\phi_2^*-\sin(\phi_1^*+\phi_2^*)\big]=0.2+0.100758+0.265909=0.566667$, all equal to $\bar\omega=(1.0+0.5+0.2)/3=0.566667$.
+
+\emph{Stability.} The Jacobian at this point has eigenvalues $-2.917$ and $-2.972$: both negative, a stable node, in line with the ``one stable node, one unstable node and two saddles'' found by the search.
+
+\FloatBarrier
+\section{Summary of Part I}
+\begin{enumerate}
+    \item[\rmfamily 2 Oscillators] \hfill
+    \begin{enumerate}
+        \item The phase-difference equation $\dot\phi=\Delta\omega-(K_1+K_2)\sin\phi$ explains the streamplot: one attracting and one repelling line for $K>|\Delta\omega|$, none below.
+        \item Fixed points $\arcsin(\Delta\omega/K)$ (stable) and $\pi-\arcsin(\Delta\omega/K)$; relaxation time $(K^2-\Delta\omega^2)^{-1/2}$. Below the SNIC the slip period is $2\pi/\sqrt{\Delta\omega^2-K^2}$ (verified to $4\times10^{-8}$ relative error).
+        \item Locking condition $|\omega_1-\omega_2|<K_1+K_2$, locked frequency $(K_1\omega_2+K_2\omega_1)/(K_1+K_2)$, time-averaged frequencies in the drifting regime in closed form, verified numerically.
+        \item Frequency-splitting bifurcation with the $\sqrt{K_c-K}$ law.
+    \end{enumerate}
+    \item[\rmfamily 3 Oscillators] \hfill
+    \begin{enumerate}
+        \item Reduction to the torus; $\sum\dot\theta_i=\sum\omega_i$, so the locked frequency is $\bar\omega$.
+        \item $\Omega_1=\Omega_2$: all fixed points, their eigenvalues in closed form, and the complete sequence SN2 ($K=8.130\Omega$), pitchfork ($3\Omega$), SN1 ($1.7044\Omega$), with $a_2=0.3690$ and control parameter $a=3\Omega/K$.
+        \item $\Omega_1=-\Omega_2$: closed-form fixed points of both branches; the only stable equilibrium found is $(a,-a)$ for all $K>\Omega$.
+        \item Global and partial locking; the closed-form threshold $3\Omega/a_1$ agrees with fixed-point bisection to $1.6\times10^{-8}$, and simulations reproduce the locked frequency $\bar\omega$ to $10^{-12}$.
+    \end{enumerate}
+\end{enumerate}

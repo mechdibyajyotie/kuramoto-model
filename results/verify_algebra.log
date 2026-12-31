@@ -1,0 +1,20 @@
+reduced equations correct          : max err = 1.78e-15
+Jacobian as printed correct         : max err = 1.76e-09
+f-g = (O1-O2)+K(sin p2 - sin p1)    : max err = 1.78e-15   => sin p2 - sin p1 = (O2-O1)/K
+diagonal: f = Om - (K/3)(sin+sin2), eigenvalues -K cos(phi) and -(K/3)(cos+2cos2phi): max err = 8.88e-16
+  cos(phi)=+0.593070 : g(+)=+1.760173  g(-)=-1.760173
+  cos(phi)=-0.843070 : g(+)=-0.369009  g(-)=+0.369009
+  1.7605 vs 44/25 = 1.76 ; local extremum 0.3690 vs report 0.3709
+off-diagonal (a,pi-a): det = -K^2 cos^2(a)/3, tr = 2K/3 : max err = 1.78e-15
+mirror (a,-a): eigenvalues -K cos a, -(K/3)(cos a+2) : max err = 8.88e-16
+V''(r): correct form has -dw r/(2 sqrt(1-r^2)) : err 2.56e-10 ; printed (+) form err 2.84e+00 (sign error)
+  r*=0.60 : V''= -0.47600 ; k(2r^2-1) = -0.47600 ; printed-sign gives k(4r^2-1)= +0.74800
+  r*=0.80 : V''= +0.47600 ; k(2r^2-1) = +0.47600 ; printed-sign gives k(4r^2-1)= +2.65200
+  r*=0.95 : V''= +1.36850 ; k(2r^2-1) = +1.36850 ; printed-sign gives k(4r^2-1)= +4.43700
+
+H(q,p) with the SIGN PRINTED in the report equals  H'(I,phi) with s=-1 (i.e. -k0/N ... sin(phi_j-phi_i)) ?  True
+   ...and with s=+1 ?  False  (the report prints "-k0/N sum ... sin(phi_j-phi_i)")
+H' with s=-1: I_dot = printed? False | I_dot = -printed? True | phi_dot = printed? False | phi_dot = corrected form [2sqrt(IiIj) + sqrt(Ij/Ii)(Ii-Ij)]? False
+H' with s=+1: I_dot = printed? True | I_dot = -printed? False | phi_dot = printed? False | phi_dot = corrected form [2sqrt(IiIj) + sqrt(Ij/Ii)(Ii-Ij)]? True
+equal actions, s=-1: dI=0? True ; phi_dot = Kuramoto with k = +2 I k0 ? False ; with k=-2 I k0 ? True
+equal actions, s=+1: dI=0? True ; phi_dot = Kuramoto with k = +2 I k0 ? True ; with k=-2 I k0 ? False

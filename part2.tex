@@ -1,0 +1,475 @@
+\chapter{Mean-Field Model}
+\addtocontents{lof}{\protect\figurelistgroup{Part II\enspace Mean-Field Model}}
+\section{Mean-field model without noise}
+\label{sec:mf}
+The mean-field Kuramoto model in the absence of noise is the set of equations
+\begin{equation}\label{eq:mf}
+\dot{\phi}_i = \omega_i + \frac{k}{N} \sum_{j=1}^N \sin(\phi_j - \phi_i), \quad i=1, \ldots, N .
+\end{equation}
+In this part $\phi_i\in[0,2\pi)$ denotes the phase of oscillator $i$ (in Part~I, $\phi$ was a phase \emph{difference}), $\Delta\phi$ is a difference, and the oscillation amplitudes are all taken equal to $1$. This allows a geometric picture in the complex plane: with each oscillator I associate the vector $\ee^{\ii\phi_i}$ on the unit circle $S^1$. Without coupling each oscillator moves uniformly with its own speed $\omega_i$. The coupling leads to synchronisation, in which a subset or all of the oscillators attain the same effective speed, and from then on adjust their phases collectively. The collective variable is the complex order parameter
+\begin{equation}\label{eq:order}
+r\,\ee^{\ii\psi}=\frac1N\sum_{j=1}^N\ee^{\ii\phi_j},\qquad 0\le r\le1 ,
+\end{equation}
+the centre of mass of the vectors $\ee^{\ii\phi_j}$. Taking the imaginary part of $r\ee^{\ii(\psi-\phi_i)}=\frac1N\sum_j\ee^{\ii(\phi_j-\phi_i)}$ turns \eqref{eq:mf} into
+\begin{equation}\label{eq:mf2}
+\dot\phi_i=\omega_i+k\,r\sin(\psi-\phi_i),\qquad i=1,\dots,N,
+\end{equation}
+Each oscillator feels the same mean field. Its phase $\psi$ sets the direction of the pull, and its coherence $r$ sets the strength. As more oscillators cluster in phase, the pull on each oscillator grows.
+
+The step from \eqref{eq:mf} to \eqref{eq:mf2} is as follows.
+Multiplying \eqref{eq:order} by $\ee^{-\ii\phi_i}$ gives
+\begin{equation*}
+r\,\ee^{\ii(\psi-\phi_i)}=\frac1N\sum_{j}\ee^{\ii(\phi_j-\phi_i)}=\frac1N\sum_j\cos(\phi_j-\phi_i)+\ii\,\frac1N\sum_j\sin(\phi_j-\phi_i).
+\end{equation*}
+The left side has imaginary part $r\sin(\psi-\phi_i)$, so $\frac1N\sum_j\sin(\phi_j-\phi_i)=r\sin(\psi-\phi_i)$, and \eqref{eq:mf} becomes \eqref{eq:mf2}. The real part gives the companion identity $\frac1N\sum_j\cos(\phi_j-\phi_i)=r\cos(\psi-\phi_i)$, which is used below for the Jacobian. Two limits: for $r=0$ (incoherence) every oscillator moves freely, $\dot\phi_i=\omega_i$; for $r=1$, $\psi-\phi_i=0$ for all $i$ is a fixed state of the coupling term.
+
+\subsection{Derivation from a Hamiltonian}
+\label{sec:ham}
+Witthaut and Timme embedded the Kuramoto model in a Hamiltonian system \cite{Witthaut2014Kuramoto}. The starting point is the Hamiltonian
+\begin{equation}\label{eq:H}
+\mathcal{H}(q,p)=\sum_{i=1}^N\omega_i\frac{q_i^2+p_i^2}{2}\;-\;\frac{k_0}{4N}\sum_{i,j=1}^N\left(q_ip_j-q_jp_i\right)\left(q_i^2+p_i^2-q_j^2-p_j^2\right),
+\end{equation}
+The canonical transformation to action--angle variables is $q_i=\sqrt{2I_i}\sin\phi_i$, $p_i=\sqrt{2I_i}\cos\phi_i$, with $I_i=(q_i^2+p_i^2)/2$ and $\phi_i$ given by the angle of $(p_i,q_i)$. Using $q_ip_j-q_jp_i=2\sqrt{I_iI_j}\sin(\phi_i-\phi_j)$ and $q_i^2+p_i^2-q_j^2-p_j^2=2(I_i-I_j)$ gives
+\begin{equation}\label{eq:Hprime}
+\mathcal{H}'(I,\phi)=\sum_{i=1}^N\omega_iI_i+\frac{k_0}{N}\sum_{i,j=1}^N\sqrt{I_iI_j}\,(I_i-I_j)\sin(\phi_j-\phi_i).
+\end{equation}
+Hamilton's equations, $\dot I_i=-\partial\mathcal{H}'/\partial\phi_i$ and $\dot\phi_i=\partial\mathcal{H}'/\partial I_i$, are
+\begin{align}
+\dot I_i&=-\frac{2k_0}{N}\sum_{j=1}^N\sqrt{I_iI_j}\,(I_j-I_i)\cos(\phi_j-\phi_i),\label{eq:Idot}\\
+\dot\phi_i&=\omega_i+\frac{k_0}{N}\sum_{j=1}^N\Big[2\sqrt{I_iI_j}\;+\;\sqrt{I_j/I_i}\,(I_i-I_j)\Big]\sin(\phi_j-\phi_i).\label{eq:phidotH}
+\end{align}
+
+The steps from \eqref{eq:H} to the equations of motion are as follows.
+\emph{Transformation.} With $q_i=\sqrt{2I_i}\sin\phi_i$, $p_i=\sqrt{2I_i}\cos\phi_i$: $q_i^2+p_i^2=2I_i$, and
+\begin{equation*}
+q_ip_j-q_jp_i=2\sqrt{I_iI_j}\,(\sin\phi_i\cos\phi_j-\cos\phi_i\sin\phi_j)=2\sqrt{I_iI_j}\,\sin(\phi_i-\phi_j).
+\end{equation*}
+The interaction term of \eqref{eq:H} becomes
+\begin{gather*}
+-\frac{k_0}{4N}\sum_{i,j}2\sqrt{I_iI_j}\sin(\phi_i-\phi_j)\cdot2(I_i-I_j)
+=-\frac{k_0}N\sum_{i,j}\sqrt{I_iI_j}\,(I_i-I_j)\sin(\phi_i-\phi_j)\\
+=+\frac{k_0}N\sum_{i,j}\sqrt{I_iI_j}\,(I_i-I_j)\sin(\phi_j-\phi_i),
+\end{gather*}
+which is \eqref{eq:Hprime}; the free part is $\omega_i(q_i^2+p_i^2)/2=\omega_iI_i$.
+
+\emph{$\dot I_i$.} The angle $\phi_i$ appears in the terms $(m,j)=(i,j)$, with $\sin(\phi_j-\phi_i)$, and $(m,j)=(m,i)$, with $\sin(\phi_i-\phi_m)$. Differentiating,
+\begin{align*}
+\frac{\partial\mathcal H'}{\partial\phi_i}&=\frac{k_0}N\Big[-\sum_j\sqrt{I_iI_j}(I_i-I_j)\cos(\phi_j-\phi_i)+\sum_m\sqrt{I_mI_i}(I_m-I_i)\cos(\phi_i-\phi_m)\Big]\\
+&=-\frac{2k_0}N\sum_j\sqrt{I_iI_j}\,(I_i-I_j)\cos(\phi_j-\phi_i),
+\end{align*}
+because $(I_m-I_i)=-(I_i-I_m)$ and $\cos$ is even. Then $\dot I_i=-\partial\mathcal H'/\partial\phi_i$ is \eqref{eq:Idot}.
+
+\emph{$\dot\phi_i$.} Using $\partial_{I_i}\big[\sqrt{I_iI_j}(I_i-I_j)\big]=\sqrt{I_iI_j}+\tfrac12\sqrt{I_j/I_i}\,(I_i-I_j)$, the two groups of terms containing $I_i$ contribute equal amounts: the second one has $\partial_{I_i}\big[\sqrt{I_mI_i}(I_m-I_i)\big]=\tfrac12\sqrt{I_m/I_i}\,(I_m-I_i)-\sqrt{I_mI_i}$, and multiplying by $\sin(\phi_i-\phi_m)=-\sin(\phi_m-\phi_i)$ turns it into $\big[\sqrt{I_mI_i}+\tfrac12\sqrt{I_m/I_i}\,(I_i-I_m)\big]\sin(\phi_m-\phi_i)$, identical to the first. Hence
+\begin{equation*}
+\dot\phi_i=\frac{\partial\mathcal H'}{\partial I_i}=\omega_i+\frac{k_0}N\sum_j\Big[2\sqrt{I_iI_j}+\sqrt{I_j/I_i}\,(I_i-I_j)\Big]\sin(\phi_j-\phi_i),
+\end{equation*}
+which is \eqref{eq:phidotH}.
+
+\emph{Equal actions.} For $I_j=I$, the factors $I_i-I_j$ and $I_j-I_i$ vanish, $\dot I_i=0$ and $\dot\phi_i=\omega_i+\frac{2k_0I}N\sum_j\sin(\phi_j-\phi_i)$, i.e.\ \eqref{eq:mf} with $k=2k_0I$. For the numerical example below: $k_0=1$, $I=0.8$, $k=1.6$.
+
+
+The equations depend on both the action and phase differences. Setting all actions to the same value $I>0$ gives $\dot I_i=0$ for every $i$. The terms containing $I_i-I_j$ vanish, leaving $2\sqrt{I_i I_j}=2I$ in \eqref{eq:phidotH}. This yields
+\begin{equation}
+\dot\phi_i=\omega_i+\frac{2Ik_0}{N}\sum_{j=1}^N\sin(\phi_j-\phi_i),\qquad k=2Ik_0 .
+\end{equation}
+Fixing every action at the same value $I$ defines an invariant $N$-torus. The Kuramoto system with coupling $k$ is the flow on $\mathcal T_I=\{(\vec I,\vec\phi)\in\mathbb R_+^N\times\mathbb S^N\,|\,I_j=I\ \forall j\}$.
+
+\paragraph{Numerical check.} For $N=5$ with frequencies drawn from a Gaussian of width $0.5$ ($k_0=1$, $I=0.8$, i.e.\ $k=1.6$) I integrated \eqref{eq:Idot}--\eqref{eq:phidotH} with RK4 ($\Delta t=2\times10^{-3}$, $t\le60$) from equal actions. The actions stay equal to $0.8$ to machine precision, and the phases coincide with a direct integration of the Kuramoto model to $1.8\times10^{-15}$. When the actions are perturbed by $\sim10^{-9}$ the picture changes (Figure~\ref{fig:ham}): the phases quickly become coherent ($r>0.99$ at $t=1.6$), and the action spread grows exponentially at rate $1.56$ (fit on $2<t<10$), from $1.5\times10^{-9}$ to $0.1$ at $t=11.8$ and to $O(1)$ by $t\simeq14$. Meanwhile the Hamiltonian is conserved to a relative $3.4\times10^{-6}$ and $\sum_iI_i$ to $4\times10^{-14}$. This is the ``action burst'' of Witthaut and Timme: the contraction of the dynamics onto the phase-locked state implies, through conservation of phase-space volume, an expansion transversally to $\mathcal T_I$. In the direct Kuramoto integration $r$ settles close to $1$. In the perturbed Hamiltonian system the coherence fluctuates irregularly after the action spread becomes large.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{p2_ham.pdf}
+    \caption[Hamiltonian embedding and the action burst]{Hamiltonian embedding, $N=5$, $k=1.6$. (a)~Order parameter of the Hamiltonian system (blue) with actions perturbed by $10^{-9}$, and of the Kuramoto model (dashed). (b)~Spread $\max_iI_i-\min_iI_i$ (log scale): exponential growth ("action burst") starting at the moment of locking.}
+    \label{fig:ham}
+\end{figure}
+For $N=2$ the Hamiltonian system is integrable. The Hamiltonian and the total action $\sum_j I_j$ are independent conserved quantities on regular level sets, with the latter generated by global phase-shift symmetry. For the phase-only Kuramoto model, the relative dynamics for $N=3$ is a smooth autonomous flow on $\mathbb{T}^2$ (Part~I). Maistrenko and colleagues discuss chaotic relative-phase dynamics for systems with four or more oscillators \cite{Maistrenko2005Desynchronization}.
+
+\subsection{Coherence of two oscillators}
+\label{sec:two-r}
+Coming back to the pair from Part~I, I now want to see what the order parameter tells us about the same motion. The phase equations are
+\begin{equation}
+\dot{\phi}_1=\omega_1+\frac{k}{2} \sin \left(\phi_2-\phi_1\right),\qquad
+\dot{\phi}_2=\omega_2+\frac{k}{2} \sin \left(\phi_1-\phi_2\right),
+\end{equation}
+Summing these equations gives $\dot\phi_1+\dot\phi_2=\omega_1+\omega_2$. Rotating at $\tfrac12(\omega_1+\omega_2)$ makes the sum of the phase velocities zero. Using $\phi_i$ and $\omega_i$ for the shifted phases and frequencies, $\psi=(\phi_1+\phi_2)/2$ becomes constant and $\phi_2=2\psi-\phi_1$. The equation for $\phi_1$ becomes
+\begin{equation}
+\dot\phi_1=\omega_1+k\cos(\psi-\phi_1)\sin(\psi-\phi_1).
+\end{equation}
+The coherence is $r=\left|\tfrac12(\ee^{\ii\phi_1}+\ee^{\ii\phi_2})\right|=\big|\cos\!\big(\tfrac{\phi_1-\phi_2}{2}\big)\big|$. It is one at coincident phases and zero at opposite phases. For the reduction below I take $\Delta\omega>0$ and use the branch $\Delta\phi=\phi_1-\phi_2\in[0,\pi]$, where $r=\cos(\Delta\phi/2)=\cos(\psi-\phi_1)$. Exchanging oscillator labels handles negative detuning.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{p2_two_r.pdf}
+    \caption[Coherence of two oscillators]{(a)~The order parameter of two oscillators is the length of the centroid vector: $r=\cos(\Delta\phi/2)$; as the oscillators get closer $r$ grows and reaches $1$ at total synchronisation. (b)~$\dot r$ for $\Delta\omega=1$ and $k/\Delta\omega=0.6,1,1.5,3$. (c)~Potential $V(r)$ with $\dot r=-V'(r)$; dots: stable minima.}
+    \label{fig:two-r}
+\end{figure}
+
+
+In the variables $(r,\psi)$: $\dot\psi=0$ and, with $\Delta\phi=\phi_1-\phi_2$ and $\Delta\omega=\omega_1-\omega_2$,
+\begin{equation}
+\dot r=-\sin\!\Big(\frac{\Delta\phi}{2}\Big)\frac12\,\dot{\Delta\phi},\qquad \dot{\Delta\phi}=\Delta\omega-k\sin(\Delta\phi).
+\end{equation}
+In the interior $0<\Delta\phi<\pi$, a stationary $r$ corresponds to a fixed phase difference, which requires $\Delta\omega=k\sin\Delta\phi$, possible iff $k\ge|\Delta\omega|$, with $\Delta\phi_s=\arcsin(\Delta\omega/k)$. The critical coupling is $k_c=|\omega_1-\omega_2|$ (this is the $K_1+K_2$ of Part~I). Above it the system reaches a state with $\dot r=\dot\psi=0$ and
+\begin{equation}\label{eq:rstar}
+r_\star=\cos\!\Big(\frac12\arcsin\frac{\Delta\omega}{k}\Big).
+\end{equation}
+For $k=3$ and $\Delta\omega=1$, both \eqref{eq:rstar} and the RK4 integration give $r_\star\simeq0.9856$.
+
+To test stability, I express $\dot r$ in terms of $r$. Using $\sin\Delta\phi=2\sin\frac{\Delta\phi}2\cos\frac{\Delta\phi}2$ and $\sin\frac{\Delta\phi}2=\sqrt{1-r^2}$,
+\begin{equation}\label{eq:rdot}
+\dot r=-\tfrac12\Delta\omega\sqrt{1-r^2}+k\,r\,(1-r^2).
+\end{equation}
+(I compared \eqref{eq:rdot} with a numerical derivative of the simulated $r(t)$: maximum difference $3.9\times10^{-6}$.) Defining the potential $V$ by $\dot r=-V'(r)$ gives interior extrema at $\Delta\omega=2kr\sqrt{1-r^2}$. The curvature is
+\begin{equation}
+V''(r)=-\frac{\partial\dot r}{\partial r}=-\frac{\Delta\omega\,r}{2\sqrt{1-r^2}}-k+3kr^2 .
+\end{equation}
+At an extremum $\Delta\omega r/(2\sqrt{1-r^2})=kr^2$, so
+\begin{equation}
+V''(r_\star)=k\,[\,2r_\star^2-1\,],
+\end{equation}
+whose sign is that of $2r_\star^2-1$. The threshold $r_{\star\star}=1/\sqrt2$ corresponds to $\Delta\phi=\pi/2$, i.e.\ to $k_{\star\star}=\Delta\omega=k_c$, where the extremum first appears. Above $k_c$ there are two extrema, the root with $r_\star>1/\sqrt2$ ($|\Delta\phi|<\pi/2$), which is a stable minimum of $V$, and the root with $r<1/\sqrt2$ ($\Delta\phi=\pi-\arcsin(\Delta\omega/k)$), which is a maximum and unstable. For $k=3$ and $\Delta\omega=1$, the curvatures are $V''=+2.828$ at $r=0.9856$ and $V''=-2.828$ at $r=0.1691$ (Figure~\ref{fig:two-r}b,c).
+
+
+The coherence of two oscillators is derived as follows.
+\emph{Reduction.} Subtracting the two equations, $\dot{\Delta\phi}=\Delta\omega+\tfrac k2\big[\sin(\phi_2-\phi_1)-\sin(\phi_1-\phi_2)\big]=\Delta\omega-k\sin\Delta\phi$ with $\Delta\phi=\phi_1-\phi_2$. Adding them, $\dot\phi_1+\dot\phi_2=\omega_1+\omega_2$, so in the shifted frame $\psi=\frac12(\phi_1+\phi_2)$ is constant.
+
+\emph{Coherence.} $r\ee^{\ii\psi}=\tfrac12(\ee^{\ii\phi_1}+\ee^{\ii\phi_2})=\ee^{\ii\psi}\cos\tfrac{\Delta\phi}2$, since $\phi_{1,2}=\psi\pm\Delta\phi/2$; hence $r=\cos(\Delta\phi/2)$ and $\sqrt{1-r^2}=\sin(\Delta\phi/2)$ for $\Delta\phi\in[0,\pi]$.
+
+\emph{Equation of motion for $r$.}
+\begin{align*}
+\dot r&=-\tfrac12\sin\tfrac{\Delta\phi}2\,\dot{\Delta\phi}=-\tfrac12\sin\tfrac{\Delta\phi}2\Big(\Delta\omega-2k\sin\tfrac{\Delta\phi}2\cos\tfrac{\Delta\phi}2\Big)\\
+&=-\tfrac12\Delta\omega\sqrt{1-r^2}+k\,r\,(1-r^2),
+\end{align*}
+which is \eqref{eq:rdot}.
+
+\emph{Fixed points.} Setting $\dot r=0$ gives $\tfrac12\Delta\omega\sqrt{1-r^2}=kr(1-r^2)$. Dividing by $\sqrt{1-r^2}$ in the interior gives the locking condition $\Delta\omega=2kr\sqrt{1-r^2}=k\sin\Delta\phi$. Its two solutions $\Delta\phi_s=\arcsin(\Delta\omega/k)$ and $\pi-\Delta\phi_s$ give $r_\star=\cos\tfrac{\Delta\phi_s}2$ and $r_u=\cos\big(\tfrac\pi2-\tfrac{\Delta\phi_s}2\big)=\sin\tfrac{\Delta\phi_s}2$.
+
+\emph{Curvature.} $\partial_r\dot r=\tfrac12\Delta\omega\,r/\sqrt{1-r^2}+k(1-3r^2)$, so $V''=-\partial_r\dot r=-\frac{\Delta\omega r}{2\sqrt{1-r^2}}-k+3kr^2$. At a fixed point $\Delta\omega=2kr\sqrt{1-r^2}$ gives $\frac{\Delta\omega r}{2\sqrt{1-r^2}}=kr^2$, hence $V''=-kr^2-k+3kr^2=k(2r^2-1)$.
+
+\emph{Numbers, $k=3$, $\Delta\omega=1$.} $\Delta\phi_s=\arcsin\frac13=0.339837$, $r_\star=\cos(0.169918)=0.985599$, $r_u=\sin(0.169918)=0.169102$ and
+\begin{equation*}
+V''(r_\star)=3\,(2\times0.971405-1)=+2.828,\qquad V''(r_u)=3\,(2\times0.028595-1)=-2.828 .
+\end{equation*}
+That the two curvatures are equal and opposite is not an accident: $r_u^2=1-r_\star^2$, so $2r_u^2-1=-(2r_\star^2-1)$. At threshold, $k=\Delta\omega$: $\Delta\phi_s=\pi/2$, $r_\star=r_u=1/\sqrt2$ and $V''=0$, the saddle-node.
+
+The pair shows how a fixed phase difference determines the coherence. For a large population I instead follow the distribution of phases at each natural frequency and ask when those distributions yield a nonzero mean field.
+
+\FloatBarrier
+\subsection{The continuum limit}
+In this section I follow Kuramoto's continuum analysis \cite{Kuramoto2003Chemical} in the language of densities, as reviewed in \cite{Acebron2005Kuramoto}. The frequencies are drawn from a density $g(\omega)$ that is unimodal and symmetric about a common center frequency. Measuring frequencies in a frame rotating at that center gives $g(\omega)=g(-\omega)$. For $N\to\infty$, for each $\omega$ there is a continuous distribution of oscillators around $S^1$, i.e.\ a conditional density $\rho(\phi\,|\,\omega,t)$ with $\int_{-\pi}^{\pi}\rho\,\dd\phi=1$; the joint density is $\rho(\phi,\omega,t)=\rho(\phi|\omega,t)g(\omega)$ and the marginal $\rho(\phi)=\int\rho(\phi,\omega,t)\,\dd\omega$. The evolution of $\rho$ follows the continuity equation
+\begin{equation}\label{eq:cont}
+\frac{\partial\rho}{\partial t}=-\frac{\partial}{\partial\phi}\left[v\rho\right],\qquad v=\omega+kr\sin(\psi-\phi),
+\end{equation}
+and the order parameter becomes
+\begin{equation}
+r\ee^{\ii\psi}=\int_{-\pi}^{\pi}\!\!\int_{-\infty}^{\infty}\ee^{\ii\phi}\,\rho(\phi|\omega,t)\,g(\omega)\,\dd\omega\,\dd\phi .
+\end{equation}
+\subsubsection{Kuramoto's analysis}
+Kuramoto looked for steady solutions with constant $r$ and $\psi$ rotating at the mean frequency, which can be chosen $\psi=0$ in the co-rotating frame. Then $v=\omega-kr\sin\phi$ and, for constant $r$, the oscillators are independent. For their long-time behaviour:
+\begin{itemize}
+    \item oscillators with $|\omega|<kr$ approach the stable fixed point $\sin\phi=\omega/(kr)$ ($\cos\phi>0$): they are \textbf{locked};
+    \item oscillators with $|\omega|>kr$ have no fixed point on $S^1$ and rotate non-uniformly: they are \textbf{drifting}.
+\end{itemize}
+Stationarity, $\partial_t\rho=0$, means $v\rho=C(\omega)$, so
+\begin{equation}
+\rho(\phi|\omega)=\begin{cases}
+\delta\!\big(\phi-\arcsin\frac{\omega}{kr}\big)&|\omega|<kr\\[2pt]
+\dfrac{C}{|\omega-kr\sin\phi|}&|\omega|>kr,\end{cases}\qquad C=\frac{1}{2\pi}\sqrt{\omega^2-(kr)^2}
+\end{equation}
+For $|\omega|\gg kr$ the drifting density is nearly uniform. Closer to the locking boundary the density is largest where the phase speed is smallest.
+
+The self-consistency condition follows from $r=\langle\ee^{\ii\phi}\rangle_{\rm lock}+\langle\ee^{\ii\phi}\rangle_{\rm drift}$. The symmetry $g(\omega)=g(-\omega)$, $\rho(\phi+\pi|-\omega)=\rho(\phi|\omega)$ makes $\langle\sin\phi\rangle_{\rm lock}=0$ and $\langle\ee^{\ii\phi}\rangle_{\rm drift}=0$, and
+\begin{equation}\label{eq:selfcons}
+r=kr\int_{-\pi/2}^{\pi/2}\cos^2\!\phi\;g(kr\sin\phi)\,\dd\phi .
+\end{equation}
+Equation~\eqref{eq:selfcons} has the incoherent solution $r=0$ for every $k$ ($\rho=1/2\pi$ for every $\omega$), and a second branch of partial synchronisation, determined by
+\begin{equation}
+1=k\int_{-\pi/2}^{\pi/2}\cos^2\!\phi\;g(kr\sin\phi)\,\dd\phi ,
+\end{equation}
+which emerges continuously from $r=0$ at
+\begin{equation}\label{eq:kc}
+k_c=\frac{2}{\pi\,g(0)}.
+\end{equation}
+For the Lorentzian density $g(\omega)=\gamma/\pi(\gamma^2+\omega^2)$ the integral can be done exactly (Kuramoto), giving $k_c=2\gamma$ and
+\begin{equation}\label{eq:lor}
+r=\sqrt{1-\frac{k_c}{k}},\qquad k>k_c .
+\end{equation}
+For the Gaussian $g(\omega)=\ee^{-\omega^2/2\sigma^2}/\sigma\sqrt{2\pi}$ there is no closed form, $k_c=2\sqrt{2\pi}\,\sigma/\pi=1.5958\,\sigma$, and $r(k)$ is the root of the implicit equation. For a general density the expansion of the self-consistency equation near $k_c$ gives $r^2\simeq16(k-k_c)/(\pi k_c^4|g''(0)|)$, a square-root onset with the mean-field exponent $1/2$ (I checked this against the numerical root for the Gaussian: at $k-k_c=0.005$ the root gives $r^2=9.78\times10^{-3}$ against $9.84\times10^{-3}$ from the expansion). It is worth noting that Kuramoto obtained all this without numerical simulation.
+
+
+The self-consistency calculation proceeds as follows.
+\emph{Drifting density.} For $|\omega|>kr$ the stationary density is $\rho=C/|\omega-kr\sin\phi|$, and $C$ follows from the normalisation $\int_{-\pi}^{\pi}\rho\,\dd\phi=1$. The integral is the slip period of Part~I with $\Delta\omega\to\omega$, $K\to kr$:
+\begin{equation*}
+1=C\oint\frac{\dd\phi}{|\omega-kr\sin\phi|}=C\,\frac{2\pi}{\sqrt{\omega^2-(kr)^2}}\ \Rightarrow\ C=\frac{\sqrt{\omega^2-(kr)^2}}{2\pi}.
+\end{equation*}
+\emph{Locked contribution.} Locked oscillators sit at $\sin\phi=\omega/kr$, $\cos\phi=\sqrt{1-\omega^2/(kr)^2}>0$, so
+\begin{equation*}
+r=\int_{-kr}^{kr}\cos\phi(\omega)\,g(\omega)\,\dd\omega .
+\end{equation*}
+Substituting $\omega=kr\sin\phi$, $\dd\omega=kr\cos\phi\,\dd\phi$ gives \eqref{eq:selfcons}. The drifting oscillators contribute $\int g(\omega)\int\ee^{\ii\phi}\rho\,\dd\phi\,\dd\omega$; the density $C/|\omega-kr\sin\phi|$ at $\phi$ and at $\pi-\phi$ is the same while $\ee^{\ii\phi}$ and $\ee^{\ii(\pi-\phi)}=-\ee^{-\ii\phi}$ pair up so that the real parts cancel, and the imaginary parts cancel between $(\omega,\phi)$ and $(-\omega,-\phi)$, because $\rho(-\phi|-\omega)=\rho(\phi|\omega)$ and $g$ is even.
+
+\emph{Onset.} Dividing \eqref{eq:selfcons} by $r$ and taking $r\to0$ gives the onset condition. $g(kr\sin\phi)\to g(0)$ and $\int_{-\pi/2}^{\pi/2}\cos^2\phi\,\dd\phi=\pi/2$, so $1=k\,g(0)\,\pi/2$, i.e.\ \eqref{eq:kc}. \emph{Numbers:} Gaussian, $\sigma=1$: $g(0)=1/\sqrt{2\pi}=0.398942$, $k_c=2/(\pi\cdot0.398942)=1.595769$; Lorentzian with $\gamma=\tfrac12$: $g(0)=1/(\pi\gamma)=2/\pi$, $k_c=2/(\pi\cdot2/\pi)=1$.
+
+\emph{Amplitude near onset.} Expanding $g(kr\sin\phi)=g(0)+\tfrac12g''(0)k^2r^2\sin^2\phi+\dots$ in the equation $1=k\int\cos^2\phi\,g\,\dd\phi$ and using $\int_{-\pi/2}^{\pi/2}\cos^2\phi\sin^2\phi\,\dd\phi=\pi/8$ gives
+\begin{equation*}
+1=\frac k{k_c}+\frac{\pi}{16}\,g''(0)\,k^3r^2\ \Rightarrow\ r^2=\frac{16\,(k-k_c)}{\pi\,k^3\,k_c\,|g''(0)|}\simeq\frac{16\,(k-k_c)}{\pi\,k_c^4\,|g''(0)|}\qquad(g''(0)<0).
+\end{equation*}
+For the Gaussian, $g''(0)=-\sigma^{-2}g(0)=-0.398942$, $k_c^4=6.48456$, so $r^2\simeq16(k-k_c)/(\pi\cdot6.48456\cdot0.398942)=1.9687\,(k-k_c)$; at $k-k_c=0.005$ this is $9.84\times10^{-3}$, as quoted above.
+
+\emph{Lorentzian in closed form.} With $a=kr$ and $\cos^2\phi=1-\sin^2\phi$, partial fractions give
+\begin{equation*}
+\frac{\cos^2\phi}{\gamma^2+a^2\sin^2\phi}=-\frac1{a^2}+\Big(1+\frac{\gamma^2}{a^2}\Big)\frac1{\gamma^2+a^2\sin^2\phi},\qquad
+\int_{-\pi/2}^{\pi/2}\frac{\dd\phi}{\gamma^2+a^2\sin^2\phi}=\frac{\pi}{\gamma\sqrt{\gamma^2+a^2}}.
+\end{equation*}
+Hence $\int\cos^2\phi/(\gamma^2+a^2\sin^2\phi)\,\dd\phi=\dfrac{\pi}{a^2\gamma}\big(\sqrt{\gamma^2+a^2}-\gamma\big)$, and the condition $1=k\frac\gamma\pi\int\cdots$ becomes $kr^2=\sqrt{\gamma^2+k^2r^2}-\gamma$. Squaring $kr^2+\gamma=\sqrt{\gamma^2+k^2r^2}$: $k^2r^4+2k\gamma r^2=k^2r^2$, so $kr^2+2\gamma=k$ and
+\begin{equation*}
+r^2=1-\frac{2\gamma}k=1-\frac{k_c}k,
+\end{equation*}
+which is \eqref{eq:lor}. I checked the integral identity numerically (for $\gamma=0.5$, $a=1.3$ both sides equal $3.3194508$).
+
+\subsubsection{Numerical test of the continuum theory}
+\label{sec:contsim}
+To test the theory I integrated \eqref{eq:mf} with RK4 ($\Delta t=0.05$, $t=300$, order parameter averaged over the last $60$ time units, uniformly random initial phases) for $N=10^4$ (and $10^3$) oscillators whose frequencies are the deterministic quantiles $\omega_i=F^{-1}\big((i-\tfrac12)/N\big)$ of the Lorentzian ($\gamma=1/2$, $k_c=1$) or of the Gaussian ($\sigma=1$, $k_c=1.5958$). The result is shown in Figure~\ref{fig:kur}a,b: the curves $\sqrt{1-k_c/k}$ and the numerical root of the Gaussian self-consistency equation describe the simulation within $1.7\times10^{-4}$ (Lorentzian, $k>1.3$) and $3.0\times10^{-5}$ (Gaussian, $k>2$). Below $k_c$ the simulation shows the finite-size floor $r\sim N^{-1/2}$ (largest value $0.023$ for $N=10^4$; $0.085$ at $k=1$ for $N=10^3$).
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{p2_kuramoto.pdf}
+    \caption[Order parameter against $k$: continuum theory and simulation]{Noise-free mean-field model. (a)~$r(k)$: lines, theory; symbols, simulation ($N=10^4$; crosses $N=10^3$). Dotted: $k_c$. (b)~$r^2$ near onset, showing the square-root law. (c)~Kuramoto's plateau, Lorentzian $\gamma=1/2$, $k=3$, $N=3000$: mean angular velocity $\langle\dot\phi_i\rangle$ against $\omega_i$ (dots) and the prediction $\pm\sqrt{\omega^2-(kr)^2}$ for $|\omega|>kr$ (line); dotted: $\pm kr$.}
+    \label{fig:kur}
+\end{figure}
+Panel (c) tests the picture of locked and drifting oscillators directly: the oscillators with $|\omega_i|<kr$ have $\langle\dot\phi_i\rangle=0$, and the others follow $\pm\sqrt{\omega_i^2-(kr)^2}$. At $k=3$ the measured order parameter is $0.81652$ against $0.81650$ predicted, and the fraction of locked oscillators ($|\langle\dot\phi_i\rangle|<0.02$) is $0.872$ against the predicted $\tfrac2\pi\arctan(kr/\gamma)=0.8718$.
+
+\FloatBarrier
+\section{Mean-field model with noise}
+\label{sec:noise}
+Extensive research has been devoted to the Kuramoto model under additive white noise, interpreted as fast stochastic fluctuations of the natural frequencies:
+\begin{equation}\label{eq:lang}
+\dot{\phi}_i = \omega_i + \xi_i(t) + \frac{k}{N} \sum_{j=1}^N \sin \left(\phi_j - \phi_i\right),\qquad
+\langle\xi_i(t)\rangle=0,\quad \langle\xi_i(s)\xi_j(t)\rangle=2D\,\delta_{ij}\,\delta(s-t),
+\end{equation}
+with $D\ge0$ the noise strength and the brackets an average over noise realisations. For $N\to\infty$ the density $\rho(\phi,\omega,t)$ obeys the Fokker--Planck equation
+\begin{equation}\label{eq:FP}
+\frac{\partial\rho}{\partial t}=D\frac{\partial^2\rho}{\partial\phi^2}-\frac{\partial}{\partial\phi}\left[v\rho\right],
+\end{equation}
+which keeps the continuity structure of \eqref{eq:cont} and adds diffusion. The incoherent state $\rho=1/2\pi$ remains a solution for all $k$. Sakaguchi \cite{Sakaguchi1988Cooperative} extended Kuramoto's analysis to this case, with the result
+\begin{equation}\label{eq:sak}
+k_c=2\left[\int_{-\infty}^{\infty}\frac{D}{D^2+\omega^2}\,g(\omega)\,\dd\omega\right]^{-1},
+\end{equation}
+which reduces to \eqref{eq:kc} for $D\to0^+$ since $D/(D^2+\omega^2)\to\pi\delta(\omega)$.
+
+\subsection{Noise convention and exactly solvable cases}
+\label{sec:noiseconv}
+In the numerical work the noise enters as an additive term $T\,\dd W_i$ of the stochastic differential equation, with $\dd W_i$ Wiener increments of variance $\dd t$. Comparing with \eqref{eq:lang}, $\langle\xi\xi\rangle=T^2\delta$, so
+\begin{equation}\label{eq:DT}
+2D=T^2\quad\Longleftrightarrow\quad D=\frac{T^2}{2}.
+\end{equation}
+Here $T$ is the noise amplitude and $D$ is the phase diffusion coefficient used in the continuum equations.
+
+\paragraph{Identical oscillators ($g=\delta(\omega)$).} Here the stationary Fokker--Planck equation can be solved in closed form. With $\psi=0$ and $\omega=0$, $D\rho'=-kr\sin\phi\,\rho$, whence the von Mises density $\rho(\phi)=\ee^{(kr/D)\cos\phi}/2\pi I_0(kr/D)$ and the self-consistency condition
+\begin{equation}\label{eq:vm}
+r=\frac{I_1(kr/D)}{I_0(kr/D)}.
+\end{equation}
+Expanding $I_1(z)/I_0(z)=z/2-z^3/16+\dots$ gives the threshold $k_c=2D=T^2$ and, just above it, $r^2\simeq8D^2(k-k_c)/k^3\simeq(k-k_c)/D$. The linearisation of the first moment, $\dot z_1=-Dz_1+\tfrac k2(z_1-\bar z_1z_2)$, gives the growth rate of a small coherence,
+\begin{equation}\label{eq:growth}
+\lambda=\frac k2-D .
+\end{equation}
+\paragraph{Lorentzian frequencies.} For a Lorentzian of width $\gamma$ the integral in \eqref{eq:sak} is the convolution of two Lorentzians and gives $k_c=2(\gamma+D)$ (I verified the integral numerically).
+
+
+The noise convention, the stationary solution and the growth rate are derived as follows.
+\emph{Convention.} In one step the SDE adds $T\,\Delta W$ with $\mathrm{Var}(\Delta W)=\Delta t$, i.e.\ variance $T^2\Delta t$. The Langevin noise $\xi$ of \eqref{eq:lang} integrated over $\Delta t$ has variance $\int\!\!\int\langle\xi\xi\rangle=2D\,\Delta t$. Equating, $2D=T^2$.
+
+\emph{Stationary state, identical oscillators.} Setting $\omega=0$ and $\psi=0$ gives $v=-kr\sin\phi$. The stationary form of \eqref{eq:FP} has a probability flux $J=v\rho-D\rho'$ independent of $\phi$. Since $v=-U'(\phi)$ derives from the periodic potential $U=-kr\cos\phi$, there is no net drift around the circle and $J=0$. Then
+\begin{equation*}
+\frac{\rho'}{\rho}=\frac vD=-\frac{kr}D\sin\phi\ \Rightarrow\ \rho(\phi)=\frac{\ee^{(kr/D)\cos\phi}}{2\pi I_0(kr/D)},
+\end{equation*}
+where $2\pi I_0(z)=\int_{-\pi}^{\pi}\ee^{z\cos\phi}\dd\phi$ normalises. The order parameter is $r=\langle\cos\phi\rangle=\int\cos\phi\,\rho\,\dd\phi=I_1(z)/I_0(z)$ with $z=kr/D$, which is \eqref{eq:vm}.
+
+\emph{Threshold and amplitude.} $I_0(z)=1+z^2/4+\dots$, $I_1(z)=z/2+z^3/16+\dots$, so $I_1/I_0=\frac z2\big(1+\frac{z^2}8\big)\big(1-\frac{z^2}4\big)=\frac z2-\frac{z^3}{16}+\dots$. Inserting $z=kr/D$ into $r=I_1/I_0$ and dividing by $r$:
+\begin{equation*}
+1=\frac k{2D}-\frac{k^3r^2}{16D^3}\ \Rightarrow\ k_c=2D,\qquad r^2=\frac{8D^2(k-2D)}{k^3}\simeq\frac{k-k_c}{D}\ \ (k\to k_c^+).
+\end{equation*}
+\emph{Linear growth rate.} Defining $z_n=\langle\ee^{\ii n\phi}\rangle$ and taking moments of \eqref{eq:FP} give $\dot z_n=\langle(\ii n\,v-n^2D)\ee^{\ii n\phi}\rangle$. Substituting $v=k\,\mathrm{Im}(z\ee^{-\ii\phi})=\frac k{2\ii}\big(z\ee^{-\ii\phi}-\bar z\ee^{\ii\phi}\big)$ and $z=z_1$ for identical oscillators gives
+\begin{equation*}
+\dot z_n=-n^2D\,z_n+\frac{nk}2\big(z_1z_{n-1}-\bar z_1z_{n+1}\big),\qquad\dot z_1=-Dz_1+\frac k2\big(z_1-\bar z_1z_2\big).
+\end{equation*}
+For a small coherence $z_1$ (with $z_2=\mathcal O(z_1^2)$) the nonlinear term is dropped, so $\dot z_1=(\frac k2-D)z_1$, which is \eqref{eq:growth}; the incoherent state is stable for $k<2D$ and unstable for $k>2D$, in agreement with the stationary threshold.
+
+\emph{Heterogeneous oscillators (Sakaguchi).} Writing the first moment at fixed $\omega$ as $a(\omega,t)=\int\ee^{\ii\phi}\rho\,\dd\phi$, I linearise the first Fourier mode of \eqref{eq:FP} about $\rho=1/(2\pi)$ to obtain $\partial_ta=(\ii\omega-D)a+\frac k2z$, $z=\int a\,g\,\dd\omega$. With $a=A(\omega)\ee^{\lambda t}$: $A=\frac{k/2}{\lambda+D-\ii\omega}\,z$ and, on multiplying by $g$ and integrating, $1=\frac k2\int\frac{g(\omega)}{\lambda+D-\ii\omega}\dd\omega$. At $\lambda\to0^+$ for even $g$ the imaginary part drops out, $1=\frac k2\int\frac{D\,g}{D^2+\omega^2}\dd\omega$, which is \eqref{eq:sak}. For $g=\delta$ this is $1=\frac{k}{2(\lambda+D)}$, i.e.\ \eqref{eq:growth}. For a Lorentzian, $\frac1{s-\ii\omega}=\int_0^\infty\ee^{-(s-\ii\omega)t}\dd t$ and $\int g\,\ee^{\ii\omega t}\dd\omega=\ee^{-\gamma t}$ give $\int\frac g{s-\ii\omega}\dd\omega=\frac1{s+\gamma}$, so $\lambda=\frac k2-D-\gamma$ and $k_c=2(\gamma+D)$ (the formula quoted above).
+
+\subsection{Numerical Integration}
+\label{sec:schemes}
+Various schemes have been implemented to integrate the stochastic differential equation, in the general form
+\begin{equation}
+\dd\mathbf X=\mathbf f(\mathbf X)\,\dd t+\mathbf g(\mathbf X)\,\dd\mathbf W(t),
+\end{equation}
+which here means $\mathbf X=\vec\phi$, $\mathbf g=T$ (a constant: additive noise) and $f_i(\vec\phi)=\omega_i+\frac kN\sum_j\sin(\phi_j-\phi_i)$. The Brownian increments $\Delta W^n=W^{n+1}-W^n$ are independent Gaussian variables with mean $0$ and variance $\Delta t$.
+
+\paragraph{Euler (Euler--Maruyama).} $\phi^{n+1}=\phi^n+f(\phi^n)\Delta t+T\,\Delta W^n$.
+
+\paragraph{Heun.} A predictor--corrector scheme,
+\begin{align}
+\langle\phi^{n+1}\rangle&=\phi^n+f(\phi^n)\Delta t+T\,\Delta W^n,\\
+\phi^{n+1}&=\phi^n+\tfrac12\left[f(\phi^n)+f(\langle\phi^{n+1}\rangle)\right]\Delta t+T\,\Delta W^n .
+\end{align}
+The predictor and corrector use the same Brownian increment. The averaging in the second line applies to the drift terms, and the additive noise increment enters in full.
+
+\paragraph{Taylor $3/2$.} The strong Taylor scheme of order $3/2$ for additive noise \cite{Kloeden1992Numerical}
+\begin{equation}\label{eq:taylor}
+\phi^{n+1}=\phi^n+f\,\Delta t+T\Delta W^n+\frac{(\Delta t)^2}{2}\Big[\mathsf J f+\frac{T^2}{2}\sum_j\frac{\partial^2f}{\partial\phi_j^2}\Big]+T\,\mathsf J\,\Delta Z^n ,
+\end{equation}
+with $\mathsf J=\partial f/\partial\phi$ the Jacobian of the drift. $\Delta Z^n=\int_{t_n}^{t_{n+1}}(W-W^n)\,\dd s$ is Gaussian with mean zero and variance $(\Delta t)^3/3$, correlated with $\Delta W^n$ by $\E(\Delta W\Delta Z)=(\Delta t)^2/2$; both are generated together from the \emph{covariance} matrix $\Sigma=\begin{pmatrix}\Delta t&(\Delta t)^2/2\\(\Delta t)^2/2&(\Delta t)^3/3\end{pmatrix}$, in practice $\Delta W=\sqrt{\Delta t}\,\xi_1$ and $\Delta Z=(\Delta t)^{3/2}(\xi_1/2+\xi_2/(2\sqrt3))$ with independent standard normals $\xi_{1,2}$. For the mean-field model, the terms in \eqref{eq:taylor} can be evaluated in $O(N)$ operations. Writing $z=\frac1N\sum_j\ee^{\ii\phi_j}$ and $\Delta f=f-\omega$,
+\begin{align}
+(\mathsf Jv)_i&=\frac kN\sum_j\cos(\phi_j-\phi_i)\,(v_j-v_i)=k\Big[\mathrm{Re}\big(\ee^{-\ii\phi_i}\tfrac1N{\textstyle\sum_j}\ee^{\ii\phi_j}v_j\big)-v_i\,\mathrm{Re}\big(\ee^{-\ii\phi_i}z\big)\Big],\\
+\sum_j\frac{\partial^2f_i}{\partial\phi_j^2}&=-2\,\Delta f_i ,
+\end{align}
+so that $\phi^{n+1}=\phi^n+f\Delta t+T\Delta W^n+\tfrac12\Delta t^2\big[\mathsf Jf-T^2\Delta f\big]+T\,\mathsf J\Delta Z^n$. Both identities were verified against finite differences at random points (errors $1.1\times10^{-11}$ and $6.7\times10^{-6}$; the latter is the accuracy of a second central difference with $h=10^{-5}$). For completeness, the Fokker--Planck equation \eqref{eq:FP} can be integrated directly with spectral methods, but that only describes the $N\to\infty$ limit and misses finite-size effects, which are precisely what the stochastic schemes capture.
+
+
+The ingredients of the Taylor $3/2$ step can be evaluated in $O(N)$ operations as follows.
+\emph{Jacobian.} For $f_i=\omega_i+\frac kN\sum_m\sin(\phi_m-\phi_i)$:
+\begin{equation*}
+\frac{\partial f_i}{\partial\phi_j}=\frac kN\cos(\phi_j-\phi_i)\ (j\neq i),\qquad
+\frac{\partial f_i}{\partial\phi_i}=-\frac kN\sum_m\cos(\phi_m-\phi_i).
+\end{equation*}
+Hence $(\mathsf Jv)_i=\frac kN\sum_{j\ne i}\cos(\phi_j-\phi_i)v_j-\frac kN\sum_m\cos(\phi_m-\phi_i)\,v_i=\frac kN\sum_j\cos(\phi_j-\phi_i)(v_j-v_i)$ (the $j=i$ term is zero). Writing $\cos(\phi_j-\phi_i)=\mathrm{Re}\,\ee^{-\ii\phi_i}\ee^{\ii\phi_j}$, the sum splits into $\mathrm{Re}\big[\ee^{-\ii\phi_i}\frac1N\sum_j\ee^{\ii\phi_j}v_j\big]$ and $v_i\,\mathrm{Re}\big[\ee^{-\ii\phi_i}\frac1N\sum_j\ee^{\ii\phi_j}\big]$, each a single sum over $j$ computed once for all $i$; the cost is $O(N)$ instead of $O(N^2)$.
+
+\emph{Second derivatives.} $\partial^2f_i/\partial\phi_j^2=-\frac kN\sin(\phi_j-\phi_i)$ for $j\neq i$, and for $j=i$ also $-\frac kN\sum_m\sin(\phi_m-\phi_i)$ (two derivatives of $\sin(\phi_m-\phi_i)$ with respect to $\phi_i$ give $-\sin$). The sum over $j$ therefore contains twice the same quantity: $\sum_j\partial^2f_i/\partial\phi_j^2=-2\,\frac kN\sum_m\sin(\phi_m-\phi_i)=-2(f_i-\omega_i)$.
+
+\emph{Noise pair.} $\Delta W=\sqrt{\Delta t}\,\xi_1$, $\Delta Z=\Delta t^{3/2}\big(\tfrac12\xi_1+\tfrac1{2\sqrt3}\xi_2\big)$ with independent $\xi_{1,2}\sim\mathcal N(0,1)$. Then $\mathrm{Var}\,\Delta Z=\Delta t^3\big(\frac14+\frac1{12}\big)=\frac{\Delta t^3}3$ and $\E(\Delta W\Delta Z)=\Delta t^2\cdot\frac12=\frac{\Delta t^2}2$, as required.
+
+\emph{Assembly.} Inserting (1)--(2) into \eqref{eq:taylor}: $\frac{\Delta t^2}2\big[\mathsf Jf+\frac{T^2}2\cdot(-2\Delta f)\big]=\frac{\Delta t^2}2\big[\mathsf Jf-T^2\Delta f\big]$, the expression stated above. The total cost per step is a few $O(N)$ sums (two for $\mathsf Jf$ and $\mathsf J\Delta Z$, one for $f$).
+
+\paragraph{Expected orders.} For additive noise Euler--Maruyama has strong order $1$ (not $1/2$, since the Milstein correction vanishes), Heun has strong order $1$ and weak order $2$, and the Taylor $3/2$ scheme has strong order $3/2$.
+
+\subsection{Comparison of Numerical Schemes}
+\label{sec:comparison}
+The trajectories can look quite different when the schemes are driven by different random increments. I use common Brownian paths to measure differences between individual trajectories and reference expectations to measure weak error. A separate comparison of the fluctuations in $r(t)$ shows how much variation remains at finite $N$.
+
+\paragraph{(A) Strong convergence.} $N=10$ oscillators with frequencies drawn from a standard normal, $k=2$, $T=1$, random initial phases, $300$ paths, final time $2.56$. All three schemes use the same Brownian increments (for the Taylor scheme also the same $\Delta Z$, obtained by aggregating fine-step pairs); the reference is the Taylor scheme at $\Delta t=1.25\times10^{-3}$. The root-mean-square error of the phases at the final time is shown in Figure~\ref{fig:conv}a. The fitted slopes are $0.95$ (Euler), $0.98$ (Heun) and $1.53$ (Taylor $3/2$), in agreement with the expected orders $1$, $1$ and $3/2$. At $\Delta t=0.01$ the errors are $1.1\times10^{-2}$, $5.9\times10^{-3}$ and $7.2\times10^{-4}$ respectively: Taylor $3/2$ is $15$ times more accurate than Euler at equal step, and a Taylor step $4$ times larger than the Heun step gives the same error (at roughly twice the cost per step).
+
+\paragraph{(B) Weak convergence (invariant measure).} To isolate the discretisation error from finite-size effects I used a single particle in a fixed sine potential, $\dd\phi=-a\sin\phi\,\dd t+T\dd W$ ($a=2$, $T=1$, so $D=1/2$), whose stationary distribution is von Mises and whose exact moment is $\langle\cos\phi\rangle=I_1(a/D)/I_0(a/D)=0.863523$. An ensemble of $4\times10^6$ particles, drawn from the exact stationary law, is propagated for $t=6$ and $\langle\cos\phi\rangle$ is compared with the exact value (Figure~\ref{fig:conv}b; statistical standard error $\simeq1\times10^{-4}$). The error of Euler decreases linearly with $\Delta t$ (fitted slope $1.2$; from $7.4\times10^{-2}$ at $\Delta t=0.4$ to $6.7\times10^{-3}$ at $0.05$), the errors of Heun and Taylor $3/2$ decrease almost quadratically (fitted slopes $\simeq1.8$ over the three largest steps; at the smallest step the error approaches the statistical floor) and are roughly $15$ times smaller already at $\Delta t=0.1$ ($9.8\times10^{-4}$ and $7.4\times10^{-4}$ against $1.4\times10^{-2}$).
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{p2_convergence.pdf}
+    \caption[Strong and weak convergence of the three schemes]{Convergence of the three schemes. (a)~Strong error against $\Delta t$ for the mean-field model ($N=10$, $k=2$, $T=1$, $300$ paths); the legend gives the fitted slopes. (b)~Weak error of $\langle\cos\phi\rangle$ for a particle in the potential $-a\cos\phi$ ($a=2$, $T=1$, $4\times10^6$ particles); bars are $2$ standard errors; guides $\propto\Delta t$ and $\Delta t^2$.}
+    \label{fig:conv}
+\end{figure}
+
+The exact reference value used in test (B) is obtained as follows.
+For $\dd\phi=-a\sin\phi\,\dd t+T\,\dd W$ the drift is $-U'$ with $U=-a\cos\phi$ and $D=T^2/2$. The stationary density solves $D\rho'+U'\rho=0$, i.e.\ $\rho\propto\ee^{-U/D}=\ee^{(a/D)\cos\phi}$ (the von Mises law of the previous subsection). Therefore
+\begin{equation*}
+\langle\cos\phi\rangle=\frac{I_1(a/D)}{I_0(a/D)}=\frac{I_1(4)}{I_0(4)}=\frac{9.759465}{11.301922}=0.863523\qquad(a=2,\ D=\tfrac12).
+\end{equation*}
+\emph{Error bookkeeping.} With $M=4\times10^6$ independent particles the sample mean of $\cos\phi$ has standard error $\sigma_{\cos}/\sqrt M$; with $\sigma_{\cos}=\sqrt{\langle\cos^2\phi\rangle-\langle\cos\phi\rangle^2}\lesssim0.2$ this is $\lesssim1\times10^{-4}$, which is the floor visible at the smallest step. A scheme of weak order $p$ has the measured error $\approx c\,\Delta t^p$: halving $\Delta t$ divides the Euler error by $2$ and the Heun/Taylor errors by $4$, so for fitted slopes one uses $p=\ln\big[\mathrm{err}(\Delta t)/\mathrm{err}(\Delta t/2)\big]/\ln2$. For Euler, the quoted errors $7.4\times10^{-2}$ ($\Delta t=0.4$) and $6.7\times10^{-3}$ ($\Delta t=0.05$) give $p=\ln(11.0)/\ln8=1.15$, consistent with the fitted $1.2$.
+
+\paragraph{(C) Trajectories with common random numbers.} Figure~\ref{fig:traj} compares the three schemes for identical oscillators at $N=100,1000,2000$ and $k=2,5$, with $T=1$ ($D=1/2$), $\Delta t=0.01$, the same initial phases and the same Brownian increments for all three schemes. The three curves are indistinguishable at the scale of the figure; Table~\ref{tab:traj} gives the stationary mean and standard deviation of $r$ ($t\ge20$) together with the exact $N\to\infty$ value from \eqref{eq:vm}.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth,height=0.46\textheight,keepaspectratio]{p2_traj.pdf}
+    \caption[$r(t)$ for the three schemes with common noise]{$r(t)$ for identical oscillators, $T=1$, $\Delta t=0.01$ with common random numbers; rows: $k=2,5$; columns: $N=100,1000,2000$. Dash-dotted line: exact $r_\star$ of Eq.~\eqref{eq:vm} ($0.8315$ and $0.9455$).}
+    \label{fig:traj}
+\end{figure}
+\begin{table}[!htbp]
+\centering
+\input{tab_traj}
+\caption[Stationary $\langle r\rangle$ and $\sigma_r$ of the three schemes]{Stationary mean $\langle r\rangle$ and standard deviation $\sigma_r$ over $20\le t\le30$ for the three schemes (same noise); $r_\star$ is the exact value. $|r_E-r_T|_{\max}$ is the maximal difference between the Euler and Taylor curves over the whole run; it occurs in the steep growth phase, where a small shift in time changes $r$ a lot.}
+\label{tab:traj}
+\end{table}
+
+The standard deviation is the same for the three schemes (within $2\%$) and scales with $N$ as $N^{-1/2}$ (Figure~\ref{fig:fluct}a: fitted slope $-0.505$). This scaling is consistent with finite-population fluctuations. The mean of Euler is lower than that of the other two by $1.3$ to $1.7\times10^{-3}$, the signature of its first-order weak error, while Heun and Taylor agree to $\lesssim10^{-4}$ in the stationary window.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{p2_fluct.pdf}
+    \caption[Finite-size fluctuations of $r$]{Finite-size behaviour ($k=2$, $T=1$, Taylor $3/2$, $\Delta t=0.02$, window $30<t<120$). (a)~Standard deviation of $r(t)$ against $N$: slope $-0.505$. (b)~Mean of $r$ against $N$: it approaches the exact $r_\star=0.8315$.}
+    \label{fig:fluct}
+\end{figure}
+
+\paragraph{What the transient depends on.} In Figure~\ref{fig:traj}, the three methods follow the same transient within plot resolution. The timing varies from one realisation to another. Starting with random phases gives a typical coherence $r(0)\sim N^{-1/2}$. Growing from this level at the linear rate $\lambda=k/2-D$ gives a leading time dependence of $(\ln N)/(2\lambda)$ at fixed coupling and noise strength. A direct measurement of the growth rate of $\ln r$ ($N=6\times10^4$, Taylor $3/2$, fit in $0.04<r<0.12$) gives 0.996, 0.549, 0.970 and 1.455 for $(k,D)=(2,0),(2,\tfrac12),(3,\tfrac12),(4,\tfrac12)$, against $\lambda=1.0,\ 0.5,\ 1.0,\ 1.5$ from \eqref{eq:growth}. Averaging over $30$ independent realisations for each $N$ (Figure~\ref{fig:thalf}) the mean time to reach $r_\star/2$ is linear in $\ln N$ with slope $1.03$ for $k=2$ and $0.243$ for $k=5$, against the predicted $1/2\lambda=1.00$ and $0.25$. For $k=2$, the measured mean time grows from $3.1$ at $N=100$ to $7.7$ at $N=10^4$. An individual run can show the opposite ordering, as the $k=5$ trajectories illustrate with $t_{1/2}=2.06,\,1.81,\,1.62$.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{p2_thalf.pdf}
+    \caption[Time to synchronise against $N$]{Mean time to reach $r_\star/2$ against $N$ (30 realisations each, $T=1$, Taylor $3/2$); bars are standard errors.}
+    \label{fig:thalf}
+\end{figure}
+
+The synchronisation time can be estimated as follows.
+\emph{Initial coherence.} For $N$ independent random phases $z=\frac1N\sum\ee^{\ii\phi_j}$ is a sum of $N$ unit vectors with random directions: $\E|z|^2=\frac1{N^2}\cdot N=\frac1N$, so $r(0)\sim N^{-1/2}$.
+
+\emph{Linear growth.} While $r\ll r_\star$, $r(t)=r(0)\,\ee^{\lambda t}$ with $\lambda=\frac k2-D$ (identical oscillators). The time to reach $r_\star/2$ solves $r(0)\ee^{\lambda t_{1/2}}=r_\star/2$:
+\begin{equation*}
+t_{1/2}=\frac1\lambda\ln\frac{r_\star}{2\,r(0)}=\frac1\lambda\Big[\tfrac12\ln N+\ln\frac{r_\star}2\Big]\ \Rightarrow\ \frac{\dd t_{1/2}}{\dd\ln N}=\frac1{2\lambda}.
+\end{equation*}
+\emph{Numbers.} $k=2$, $D=\frac12$: $\lambda=0.5$, slope $1.00$; $k=5$, $D=\frac12$: $\lambda=2$, slope $0.25$. The simulated slopes ($1.03$ and $0.243$) agree within $3\%$. Including the intercept, for $k=2$ ($r_\star=0.8315$, $\ln(r_\star/2)=-0.878$): $t_{1/2}(N{=}100)=2\,(2.303-0.878)=2.85$ and $t_{1/2}(N{=}10^4)=2\,(4.605-0.878)=7.45$, against the measured $3.1$ and $7.7$: the estimate is low by the same $0.25$ time units at both ends ($8\%$ and $3\%$), i.e.\ a constant offset, which is expected since only the order of magnitude of $r(0)$ enters.
+
+\emph{Growth rates measured vs.\ predicted.} $\lambda=\frac k2-D$ for $(k,D)=(2,0),(2,\frac12),(3,\frac12),(4,\frac12)$ gives $1.0,\ 0.5,\ 1.0,\ 1.5$, against the fitted $0.996,\ 0.549,\ 0.970,\ 1.455$ (largest relative deviation, $10\%$, for the slowest case $\lambda=0.5$; the other three agree within $5\%$).
+
+\FloatBarrier
+\subsection{Variation with noise strength}
+\label{sec:temp}
+I now study how the stationary order parameter depends on the coupling for several noise strengths. For identical oscillators ($N=1000$, Taylor $3/2$, $\Delta t=0.02$, $t=100$, $r$ averaged over the last $30$) I used $T=0,0.5,1,1.5$, i.e.\ $D=0,\,0.125,\,0.5,\,1.125$ and $k_c=T^2=0,\,0.25,\,1,\,2.25$. Figure~\ref{fig:ident}a shows $\langle r\rangle$ against $k$; the lines are the exact solutions of \eqref{eq:vm}. The agreement is within the finite-size scatter everywhere, except in the immediate vicinity of $k_c$, where the relaxation time $1/|\lambda|$ and the finite-size floor $\sim N^{-1/2}$ round the transition. When $\langle r\rangle$ is plotted against $k/D$ (Figure~\ref{fig:ident}b) all three noisy data sets collapse onto the same stationary curve of \eqref{eq:vm}, with onset at $k/D=2$.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{p2_noise_identical.pdf}
+    \caption[$r$ against $k$ for identical oscillators]{Stationary order parameter for identical oscillators. (a)~$\langle r\rangle$ against $k$ for four noise strengths (symbols: simulation, $N=1000$; lines: exact, Eq.~\eqref{eq:vm}). (b)~The same data against $k/D$, $D=T^2/2$: universal collapse onto the exact curve.}
+    \label{fig:ident}
+\end{figure}
+For identical oscillators the threshold rises as $k_c=T^2=2D$, and at fixed coupling the stationary $r$ decreases with increasing diffusion. For example, at $k=1$ and $T=0.5$ the self-consistency equation gives $r_\star\simeq0.93$, with $k_c=0.25$. This comparison uses the phase diffusion coefficient defined in \eqref{eq:DT}.
+
+\paragraph{Frequency disorder and noise.} For a Lorentzian of width $\gamma=1/2$ ($N=8000$, tails clipped at $|\omega|\le40$, Heun, $\Delta t=0.02$, $t=100$), Sakaguchi's formula gives $k_c=2(\gamma+D)=1,\,1.5,\,2$ for $D=0,\,0.25,\,0.5$. The simulations show the onset at $k\simeq1.00,\ 1.49,\ 1.96$ (straight-line extrapolation of $r^2$ through the two lowest points above the finite-size floor), within $2\%$ of the prediction (Figure~\ref{fig:lorentz}); critical slowing down can contribute to the residual difference at the largest $D$. The linear growth rate about incoherence is $\lambda=k/2-(\gamma+D)$, which is only $0.05$ at $k-k_c=0.1$ in inverse time units, so the measured onset can depend on the integration window. For $D=0$ the curve $\sqrt{1-k_c/k}$ of \eqref{eq:lor} describes the data (Section~\ref{sec:contsim}); for $D>0$ the simulated curves lie below the noise-free curve, and the continuum threshold shifts by $2D$.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{p2_noise_lorentz.pdf}
+    \caption[Lorentzian frequencies with noise]{Lorentzian frequencies, $\gamma=1/2$, with noise. (a)~$\langle r\rangle$ against $k$; dotted lines mark $k_c=2(\gamma+D)$; the solid curve is $\sqrt{1-k_c/k}$ for $D=0$. (b)~Critical coupling against $D$: Sakaguchi's formula \eqref{eq:sak} for Lorentzian (blue), Gaussian (red dashed, $\sigma=1$) and identical oscillators (black dash-dotted), and the onset extrapolated from the simulation ($r^2$ linear in $k$ for $0.02<r^2<0.15$).}
+    \label{fig:lorentz}
+\end{figure}
+
+\FloatBarrier
+\subsection{Polar plots of the order parameter}
+\label{sec:polar}
+The time evolution of the complex order parameter $r\ee^{\ii\psi}$ is shown in the complex plane in Figure~\ref{fig:polar} for $T=0,1,1.4,1.6$ ($D=0,0.5,0.98,1.28$), $k=2$, $N=1000$, $\Delta t=0.01$, $t\le20$. The natural frequencies all equal $1$. In the noise-free case the coherent state rotates at this rate. Colour shows the time along each trajectory. Since $k=2$ and $k_c=T^2$, the four panels sample both sides of the transition ($k_c=0,1,1.96,2.56$).
+\begin{itemize}
+    \item $T=0$: smooth spiral, $r\to1$ ($r_\star=1$).
+    \item $T=1$: $r$ settles at $0.827$ (average over $15\le t\le20$) against $r_\star=0.831$ from \eqref{eq:vm}, with fluctuations of $\sigma_r=0.007$.
+    \item $T=1.4$: $k=2$ is just above $k_c=1.96$; $r_\star=0.20$ from \eqref{eq:vm}, and the measured $r=0.19\pm0.04$ (average over $15\le t\le20$) agrees with it; the large relative fluctuations and the erratic angle are due to the long relaxation time $1/\lambda=1/(k/2-D)\simeq50$.
+    \item $T=1.6$: $k<k_c=2.56$, the state is incoherent: $r$ fluctuates around $0.06$ (maximum $0.11$), the finite-size level $N^{-1/2}=0.03$ enhanced by the proximity of the transition (a factor $(1-k/k_c)^{-1/2}\simeq2$).
+\end{itemize}
+
+The parameters of the four panels are collected as follows.
+All panels have $k=2$. For each $T$: $D=T^2/2$, $k_c=2D=T^2$, $\lambda=k/2-D=1-D$, and $r_\star$ is the positive root of $r=I_1(kr/D)/I_0(kr/D)$, \eqref{eq:vm} (zero if $k<k_c$).
+\begin{center}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$T$ & $D$ & $k_c=T^2$ & $\lambda=1-D$ & $r_\star$ & relaxation time $1/|\lambda|$\\
+\midrule
+0 & 0 & 0 & $1$ & $1$ & $1$\\
+1 & 0.5 & 1 & $0.5$ & $0.8315$ & $2$\\
+1.4 & 0.98 & 1.96 & $0.02$ & $0.1987$ & $50$\\
+1.6 & 1.28 & 2.56 & $-0.28$ & $0$ & $3.6$ (decay, $\lambda<0$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Cross-check near threshold ($T=1.4$).} The small-amplitude law of \eqref{eq:vm}, $r^2\simeq(k-k_c)/D=0.04/0.98=0.0408$, gives $r\simeq0.202$ and the fuller expression $r^2=8D^2(k-k_c)/k^3=0.0384$ gives $r\simeq0.196$; both are within $2\%$ of the exact root $0.1987$. \emph{Finite-size level ($T=1.6$).} The incoherent state has $r\sim N^{-1/2}=0.0316$; the divergence of the susceptibility near $k_c$ multiplies this by $(1-k/k_c)^{-1/2}=(1-0.78125)^{-1/2}=2.14$, giving $\simeq0.068$ against the observed $\simeq0.06$. For $T=1.4$ the relaxation time $1/\lambda=50$ exceeds the run length ($t\le20$): the system has not equilibrated, which is why that panel is erratic.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth,height=0.48\textheight,keepaspectratio]{p2_polar.pdf}
+    \caption[Complex order parameter in the polar plane]{Trajectory of $r\ee^{\ii\psi}$ in the complex plane for $T=0$, $1$ (a, b) and $1.4$, $1.6$ (c, d), $k=2$, $N=1000$. Dashed circle: exact $r_\star$.}
+    \label{fig:polar}
+\end{figure}
+
+\FloatBarrier
+\Needspace{24\baselineskip}
+\section{Summary of Part II}
+\begin{enumerate}
+    \item[\rmfamily Noise-free] \hfill
+    \begin{enumerate}
+        \item Hamiltonian embedding: the equal-action manifold reproduces Kuramoto dynamics exactly. Perturbing the actions in the five-oscillator simulation led to an action burst with fitted growth rate $1.56$.
+        \item Two oscillators: $r_\star=\cos(\frac12\arcsin\frac{\Delta\omega}{k})$, $V''(r_\star)=k(2r_\star^2-1)$; only the root with $r_\star>1/\sqrt2$ is stable.
+        \item Continuum limit: $k_c=2/[\pi g(0)]$, $r=\sqrt{1-k_c/k}$ (Lorentzian), self-consistent solution for the Gaussian; both reproduced by $N=10^4$ simulations to $10^{-4}$; locked and drifting populations measured directly.
+    \end{enumerate}
+    \item[\rmfamily Noise] \hfill
+    \begin{enumerate}
+        \item Convention $D=T^2/2$; exact stationary solution for identical oscillators, $k_c=2D$, growth rate $k/2-D$; $k_c=2(\gamma+D)$ for Lorentzian frequencies.
+        \item Heun's corrector carries the full $T\Delta W$; the Taylor $3/2$ step costs $O(N)$ for the mean-field model.
+        \item Strong orders $0.95$, $0.98$, $1.53$ (expected $1$, $1$, $3/2$); weak order $1$ (Euler) and $2$ (Heun, Taylor); fluctuations of $r$ scale as $N^{-1/2}$ independently of the scheme.
+        \item For identical oscillators, expressing coupling as $k/D$ collapses the noisy stationary coherence curves onto the prediction of \eqref{eq:vm}, within finite-size and finite-time effects.
+    \end{enumerate}
+\end{enumerate}

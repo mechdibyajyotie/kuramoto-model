@@ -1,0 +1,35 @@
+{
+  "two": {
+    "k": 3.0,
+    "dw": 1.0,
+    "r_star_theory": 0.9855985596534887,
+    "r_star_sim": 0.9855985596534855,
+    "r_star_wrong_formula_cos_arcsin": 0.9428090415820634,
+    "rdot_formula_maxerr": 3.86386147743778e-06,
+    "Vpp_stable": 2.8284271247461894,
+    "r_unstable": 0.16910197872576274,
+    "Vpp_unstable": -2.82842712474619,
+    "sum_drift": 4.440892098500626e-15
+  },
+  "ham": {
+    "N": 5,
+    "k": 1.6,
+    "max_action_dev": 0.0,
+    "max_phase_dev_vs_kuramoto": 1.7763568394002505e-15,
+    "H_drift": 0.0,
+    "sumI_drift": 0.0,
+    "burst_growth_rate": 1.562319709932977,
+    "t_r_first_above_0p99": 1.6,
+    "t_spread_reaches_1e-3": 8.9,
+    "t_spread_reaches_0p1": 11.8,
+    "t_spread_reaches_1": 13.6,
+    "H_drift_perturbed": 3.437218483252953e-06,
+    "sumI_drift_perturbed": 3.552713678800501e-14,
+    "min_action": 3.4955175203375916e-05,
+    "spread_initial": 1.5289368660020841e-09,
+    "spread_final": 1.2958523113315663,
+    "spread_max": 3.4964964712144435,
+    "t_spread_max": 31.2,
+    "r_final": 0.47716999941884464
+  }
+}
