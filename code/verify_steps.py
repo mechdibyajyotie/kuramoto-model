@@ -1,4 +1,4 @@
-"""Recomputes every number quoted in the 'Step by step' boxes of Report_Part12.tex."""
+"""Recomputes every number quoted in the 'Step by step' boxes of report.tex."""
 import numpy as np
 from scipy.special import i0, i1, iv
 from scipy.optimize import brentq, fsolve
