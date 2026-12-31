@@ -101,7 +101,7 @@ def main():
         axis.tick_params(which="both", direction="in", top=False, right=False)
         axis.minorticks_on()
 
-    output = ROOT / "assets" / "synchronization-overview"
+    output = ROOT / "assets" / "kuramoto-scienceplots"
     # Use the PDF from the PGF backend to retain the genuine TeX glyphs in SVG.
     with TemporaryDirectory() as tmp:
         pdf = Path(tmp) / "overview.pdf"
