@@ -17,9 +17,9 @@ $$
 re^{i\psi}=\frac{1}{N}\sum_{j=1}^{N}e^{i\theta_j}.
 $$
 
-![Phase flow of a coupled pair and the onset of coherence in a large population](assets/kuramoto-scienceplots.svg)
+![Phase flow of a coupled pair and the onset of coherence in a large population](assets/kuramoto-scienceplots-vertical.svg)
 
-*Left: phase slipping and locking at unit detuning; filled and open circles denote stable and unstable fixed points. Right: continuum predictions (lines) and simulations (circles) for Lorentzian and Gaussian frequency distributions. Dotted lines mark the predicted thresholds. The figure is based on the report and [archived results](results/p2_kuramoto.json).*
+*Top: phase slipping and locking at unit detuning; filled and open circles denote stable and unstable fixed points. Bottom: continuum predictions (lines) and simulations (circles) for Lorentzian and Gaussian frequency distributions. Dotted lines mark the predicted thresholds. The figure is based on the report and [archived results](results/p2_kuramoto.json).*
 
 ## Main results
 
