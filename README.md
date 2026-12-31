@@ -3,6 +3,8 @@
 Dibyajyoti Mech · Summer Research Programme 2023, IISER Kolkata  
 Supervisor: Dr. Rumi De
 
+This research project report explores synchronization in the Kuramoto model of coupled phase oscillators using nonlinear dynamics, analytical derivations and Python numerical simulations. It covers phase locking, bifurcation and stability analysis, the mean-field order parameter, critical coupling, Lorentzian and Gaussian frequency distributions, and stochastic phase diffusion.
+
 [Report (PDF)](report.pdf) · [LaTeX source](report.tex) · [Simulation code](code/) · [Numerical results](results/)
 
 ## Motivation
