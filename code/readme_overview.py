@@ -68,9 +68,9 @@ def main():
                 color=color, lw=2.0, label=rf"$K={coupling:g}$")
     phi_stable = np.arcsin(delta_omega / 1.5)
     ax.axhline(0, color="0.5", lw=0.8, ls=":")
-    ax.plot(phi_stable, 0, "o", ms=6.4, color=BLUE, zorder=5)
-    ax.plot(np.pi - phi_stable, 0, "o", ms=6.4, mfc="white", mec=BLUE,
-            mew=1.15, zorder=5)
+    ax.plot(phi_stable, 0, "o", ms=9.0, color=BLUE, zorder=5)
+    ax.plot(np.pi - phi_stable, 0, "o", ms=9.0, mfc="white", mec=BLUE,
+            mew=1.5, zorder=5)
     ax.set(xlim=(0, 2 * np.pi), ylim=(-0.7, 2.65),
            xlabel=r"Phase difference, $\phi$ (rad)", ylabel=r"$\dot{\phi}$")
     ax.set_xticks(np.linspace(0, 2 * np.pi, 5),
@@ -86,11 +86,11 @@ def main():
         ("Gaussian", ORANGE, "--", "o", "r_gau_th", "r_gau_N1e4", "kc_gau"),
     ):
         bx.plot(k, data[theory_key], color=color, lw=2.0, ls=style)
-        bx.plot(k, data[sim_key], marker=marker, ms=5.3, mfc="white", mec=color,
-                mew=1.15, ls="none", zorder=3)
+        bx.plot(k, data[sim_key], marker=marker, ms=7.8, mfc="white", mec=color,
+                mew=1.5, ls="none", zorder=3, clip_on=False)
         bx.axvline(data[kc_key], color=color, lw=0.95, ls=":", alpha=0.85)
         handles.append(Line2D([], [], color=color, ls=style, marker=marker,
-                              mfc="white", mec=color, mew=1.15, ms=5.3,
+                              mfc="white", mec=color, mew=1.5, ms=7.8,
                               lw=2.0, label=dist))
     bx.set(xlim=(0, 4), ylim=(0, 1.04), xlabel=r"Coupling strength, $K$",
            ylabel=r"Phase coherence, $r$")
@@ -102,7 +102,7 @@ def main():
         axis.tick_params(which="both", direction="in", top=False, right=False)
         axis.minorticks_on()
 
-    output = ROOT / "assets" / "kuramoto-scienceplots-contrast"
+    output = ROOT / "assets" / "kuramoto-scienceplots-markers"
     # Use the PDF from the PGF backend to retain the genuine TeX glyphs in SVG.
     with TemporaryDirectory() as tmp:
         pdf = Path(tmp) / "overview.pdf"
