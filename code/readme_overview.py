@@ -21,7 +21,7 @@ from matplotlib.lines import Line2D
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BLUE, ORANGE = "#356C9B", "#D07E3E"
+BLUE, ORANGE = "#376591", "#C06B31"
 
 
 def main():
@@ -65,12 +65,12 @@ def main():
     delta_omega = 1.0
     for coupling, color, linestyle in ((0.6, ORANGE, "--"), (1.5, BLUE, "-")):
         ax.plot(phi, delta_omega - coupling * np.sin(phi), ls=linestyle,
-                color=color, lw=1.65, label=rf"$K={coupling:g}$")
+                color=color, lw=2.0, label=rf"$K={coupling:g}$")
     phi_stable = np.arcsin(delta_omega / 1.5)
     ax.axhline(0, color="0.5", lw=0.8, ls=":")
-    ax.plot(phi_stable, 0, "o", ms=5.4, color=BLUE, zorder=5)
-    ax.plot(np.pi - phi_stable, 0, "o", ms=5.4, mfc="white", mec=BLUE,
-            mew=0.9, zorder=5)
+    ax.plot(phi_stable, 0, "o", ms=6.4, color=BLUE, zorder=5)
+    ax.plot(np.pi - phi_stable, 0, "o", ms=6.4, mfc="white", mec=BLUE,
+            mew=1.15, zorder=5)
     ax.set(xlim=(0, 2 * np.pi), ylim=(-0.7, 2.65),
            xlabel=r"Phase difference, $\phi$ (rad)", ylabel=r"$\dot{\phi}$")
     ax.set_xticks(np.linspace(0, 2 * np.pi, 5),
@@ -80,28 +80,29 @@ def main():
 
     # Part II: unchanged numerical and theory values from the archived results.
     k = np.asarray(data["ks"])
-    for dist, color, theory_key, sim_key, kc_key in (
-        ("Lorentzian", BLUE, "r_lor_th", "r_lor_N1e4", "kc_lor"),
-        ("Gaussian", ORANGE, "r_gau_th", "r_gau_N1e4", "kc_gau"),
+    handles = []
+    for dist, color, style, marker, theory_key, sim_key, kc_key in (
+        ("Lorentzian", BLUE, "-", "^", "r_lor_th", "r_lor_N1e4", "kc_lor"),
+        ("Gaussian", ORANGE, "--", "o", "r_gau_th", "r_gau_N1e4", "kc_gau"),
     ):
-        bx.plot(k, data[theory_key], color=color, lw=1.65, label=dist)
-        bx.plot(k, data[sim_key], "o", ms=4.2, mfc="white", mec=color,
-                mew=0.75, ls="none", zorder=3)
-        bx.axvline(data[kc_key], color=color, lw=0.8, ls=":", alpha=0.8)
+        bx.plot(k, data[theory_key], color=color, lw=2.0, ls=style)
+        bx.plot(k, data[sim_key], marker=marker, ms=5.3, mfc="white", mec=color,
+                mew=1.15, ls="none", zorder=3)
+        bx.axvline(data[kc_key], color=color, lw=0.95, ls=":", alpha=0.85)
+        handles.append(Line2D([], [], color=color, ls=style, marker=marker,
+                              mfc="white", mec=color, mew=1.15, ms=5.3,
+                              lw=2.0, label=dist))
     bx.set(xlim=(0, 4), ylim=(0, 1.04), xlabel=r"Coupling strength, $K$",
            ylabel=r"Phase coherence, $r$")
     bx.set_title(r"(b) Population: mean-field onset", loc="left")
-    handles, labels = bx.get_legend_handles_labels()
-    handles.append(Line2D([], [], marker="o", color="0.3", mfc="white",
-                          mew=0.75, ms=4.6, ls="none"))
-    labels.append(r"Simulation, $N=10^4$")
-    bx.legend(handles, labels, loc="lower right")
+    bx.legend(handles=handles, loc="lower right",
+              title=r"Simulation markers, $N=10^4$", title_fontsize=12)
 
     for axis in (ax, bx):
         axis.tick_params(which="both", direction="in", top=False, right=False)
         axis.minorticks_on()
 
-    output = ROOT / "assets" / "kuramoto-scienceplots-vertical"
+    output = ROOT / "assets" / "kuramoto-scienceplots-contrast"
     # Use the PDF from the PGF backend to retain the genuine TeX glyphs in SVG.
     with TemporaryDirectory() as tmp:
         pdf = Path(tmp) / "overview.pdf"
